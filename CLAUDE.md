@@ -40,7 +40,7 @@ A project site is served from a sub-path (`/<repo>`), so the workflow passes `NE
 
 ## Content caveat
 
-Entries with `periodIsEstimated: true` (shown with a `~`) have placeholder dates that still need confirming. Only StackeRs (2018) has a confirmed date. "Field Notes — Summer campaign sprint" is invented sample content.
+Entries with `periodIsEstimated: true` (shown with a `~`) have placeholder dates that still need confirming — currently the four agency entries: UN Women, Radio Liberty, RAVI, and Hi App. The two Young Lions entries carry real dates taken from the award records. "Field Notes — Summer campaign sprint" is invented sample content, labelled `sample` in its period.
 
 ## Checks
 

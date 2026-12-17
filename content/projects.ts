@@ -146,47 +146,5 @@ export const projects: Project[] = [
     summary: 'A campaign for a digital banking app made for school students and the Gen Z audience.',
     contribution: 'Contributed to a creative world spanning original music, illustration, video, and out-of-home assets.',
     outcome: 'Master video, four key visuals, and a social-media plan.'
-  },
-  {
-    id: 'stylesync',
-    title: 'AI Fashion–Music Curator',
-    context: 'University',
-    organisation: 'Imperial College London · Design Engineering',
-    period: '2022–2023 · estimated',
-    periodIsEstimated: true,
-    duration: 'Academic project',
-    star: false,
-    image: '/images/stylesync/stylesync.png',
-    imageAlt: 'AI Fashion-Music Curator interface',
-    summary: 'An IoT and machine-learning system that connects clothing choices with listening habits to create personalised playlists.',
-    contribution: 'Designed a system combining NFC-tagged clothing, a Raspberry Pi sensor, Spotify listening data, and recommendation logic.'
-  },
-  {
-    id: 'astra',
-    title: 'ASTRA',
-    context: 'University',
-    organisation: 'Imperial College London · Design Engineering',
-    period: '2020–2021 · estimated',
-    periodIsEstimated: true,
-    duration: 'Academic project',
-    star: false,
-    image: '/images/astra/astra.png',
-    imageAlt: 'ASTRA holographic arcade',
-    summary: 'A compact space-themed arcade using a hologram display to create an engaging physical interaction.',
-    contribution: 'Created a playable prototype using a Raspberry Pi, projector, Arduino, ultrasonic sensor, servo, LEDs, and iris mechanism.'
-  },
-  {
-    id: 'stackers',
-    title: 'StackeRs',
-    context: 'University',
-    organisation: 'Imperial College London · Design Engineering',
-    period: '2018',
-    periodIsEstimated: false,
-    duration: 'Academic project',
-    star: false,
-    image: '/images/bottles/block.png',
-    imageAlt: 'StackeRs reusable packaging blocks',
-    summary: 'Reusable baby-care packaging that transforms into safe building blocks after use, reducing single-use plastic waste.',
-    contribution: 'Led research, CAD modelling, iterative prototyping, sustainable material selection, and a closed-loop collection concept.'
   }
 ];
