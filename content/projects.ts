@@ -11,6 +11,10 @@ export type Project = {
   star: boolean;
   image: string;
   imageAlt: string;
+  /** Further photos, shown after `image` in a gallery that scrolls sideways. */
+  gallery?: { src: string; alt: string }[];
+  /** Full URL of the campaign film; opens in a new tab from under the photos. */
+  video?: string;
   summary: string;
   contribution: string;
   outcome?: string;
@@ -62,6 +66,17 @@ export const projects: Project[] = [
     star: false,
     image: '/images/un-women/cover.jpg',
     imageAlt: 'UN Women campaign artwork',
+    gallery: [
+      { src: '/images/un-women/key-visual-en.jpg', alt: 'Campaign key visual in English — archive photographs, handwritten letters, and a drawn hand writing “Change Has a Female Voice”' },
+      { src: '/images/un-women/key-visual-ka.jpg', alt: 'Georgian version of the campaign key visual' },
+      { src: '/images/un-women/lettering.jpg', alt: 'Alphabets drawn from the handwriting of historical Georgian women and from protest lettering' },
+      { src: '/images/un-women/stand-up-tour.jpg', alt: 'Poster for the campaign’s stand-up tour, with a vintage microphone' },
+      { src: '/images/un-women/results.jpg', alt: 'Case board setting out the campaign’s insight, idea, execution, and results' },
+      { src: '/images/un-women/anthem-gold.jpg', alt: '2025 Gold Anthem Award winner announcement for the campaign' },
+      { src: '/images/un-women/kyiv-bronzes.jpg', alt: 'Announcement of three bronzes at the Kyiv International Advertising Festival' },
+      { src: '/images/un-women/kyiv-shortlist.jpg', alt: 'The campaign’s full shortlist at the Kyiv International Advertising Festival' }
+    ],
+    video: 'https://www.youtube.com/watch?v=f8-Nv2RPAPo',
     summary: 'A campaign encouraging women to participate fearlessly in politics by reconnecting leadership with Georgia’s historical female voices.',
     contribution: 'Account Manager — helped shape and deliver a campaign that responded to a rapidly changing political context.',
     outcome: 'Exhibited at the Design Museum London.'
@@ -77,6 +92,15 @@ export const projects: Project[] = [
     star: false,
     image: '/images/liberty/liberty-cover.jpg',
     imageAlt: 'Radio Liberty campaign visual',
+    gallery: [
+      { src: '/images/liberty/liberty-2.jpg', alt: 'Film still — a glass of water overlaid with the headline “The glass is full of emptyness”' },
+      { src: '/images/liberty/liberty-1.jpg', alt: 'Film still — a tilted glass under the headline “This is not a glass, this is a pipe”' },
+      { src: '/images/liberty/liberty-3.jpg', alt: 'Film still — torn newspaper headlines in front of a glass of water' },
+      { src: '/images/liberty/glass-drawing.jpg', alt: 'Illustrated frame of a glass on a plinth, titled “Full of emptiness”' },
+      { src: '/images/liberty/robot-arm.jpg', alt: 'Robotic camera arm on the studio set' },
+      { src: '/images/liberty/dark-room.jpg', alt: 'The film crew watching the glass on monitors in a darkened studio' }
+    ],
+    video: 'https://www.youtube.com/watch?v=UCOYTSDSiAM',
     summary: 'A minimalist international campaign for unbiased, factual reporting in a complex world.',
     contribution: 'Account Manager — supported a campaign designed for adaptation across 23 countries and 26 languages.',
     outcome: 'Delivered a master film, key visual, and international adaptations.'
@@ -128,6 +152,14 @@ export const projects: Project[] = [
     star: false,
     image: '/images/ravi/ravi-cover.jpg',
     imageAlt: 'RAVI beer campaign artwork',
+    gallery: [
+      { src: '/images/ravi/poster-cats.jpg', alt: 'RAVI poster of a woman sitting on the floor with her cats' },
+      { src: '/images/ravi/metro.jpg', alt: 'RAVI posters along a metro platform as a train arrives' },
+      { src: '/images/ravi/board.jpg', alt: 'Presentation board with the full set of RAVI posters' },
+      { src: '/images/ravi/lettering.jpg', alt: 'Brush lettering of the slogan beside a character sketch' },
+      { src: '/images/ravi/sketches.jpg', alt: 'Eight early poster sketches in black and white' }
+    ],
+    video: 'https://www.youtube.com/watch?v=l_1N8uWxzOU',
     summary: 'A Gen Z beer campaign built around spontaneity, freedom, self-expression, and the phrase “Why Not?”.',
     contribution: 'Campaign work centred on relatable micro-influencers and authentic community voices.',
     outcome: 'Shortlisted at the AD Black Sea festival.'
@@ -143,6 +175,12 @@ export const projects: Project[] = [
     star: false,
     image: '/images/hi-app/hiapp.jpg',
     imageAlt: 'Hi App campaign visual',
+    gallery: [
+      { src: '/images/hi-app/hiapp-2.jpg', alt: 'Hi App key visual — three friends on bicycles at night under an illustrated blue fish' },
+      { src: '/images/hi-app/hiapp-3.jpg', alt: 'Hi App key visual — a girl at a kitchen table beside an illustrated pink character' },
+      { src: '/images/hi-app/hiapp-1.jpg', alt: 'Hi App key visual — two students looking into a shop window' }
+    ],
+    video: 'https://www.youtube.com/watch?v=bJpoOmqqb7E',
     summary: 'A campaign for a digital banking app made for school students and the Gen Z audience.',
     contribution: 'Contributed to a creative world spanning original music, illustration, video, and out-of-home assets.',
     outcome: 'Master video, four key visuals, and a social-media plan.'

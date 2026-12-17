@@ -18,7 +18,7 @@ a { color: inherit; }
 
 /* Two voices: Archivo, widened, for anything structural — headings, labels,
    controls. Newsreader for anything you actually read. */
-h1, h2, .project-meta, .organisation, .star-mark, .eyebrow, .hero-contact, .closing a, .timeline-item { font-family: var(--font-display), 'Helvetica Neue', Arial, sans-serif; font-variation-settings: 'wdth' 116; }
+h1, h2, .project-meta, .organisation, .star-mark, .eyebrow, .hero-contact, .closing a, .gallery-count, .video-button, .timeline-item { font-family: var(--font-display), 'Helvetica Neue', Arial, sans-serif; font-variation-settings: 'wdth' 116; }
 .project-meta, .organisation, .eyebrow { font-size: .78rem; font-weight: 600; letter-spacing: .005em; color: var(--muted); }
 
 .hero { min-height: 92svh; padding: clamp(1.5rem, 5vw, 5rem); display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: clamp(2rem, 6vw, 6rem); background: var(--deep); color: var(--paper); }
@@ -51,6 +51,27 @@ h1, h2, .project-meta, .organisation, .star-mark, .eyebrow, .hero-contact, .clos
 /* Inverted, not tinted — the badge borrows the page's ink rather than adding a
    colour that would argue with the campaign artwork behind it. */
 .star-mark { position: absolute; top: 0; left: 0; padding: .55rem .8rem; color: var(--paper); background: var(--ink); font-size: .72rem; font-weight: 600; }
+/* Several photos share one fixed frame. They mix squares, posters and wide film
+   stills, and most carry lettering out to the edge, so they are fitted whole
+   rather than cropped. */
+.project-image-wrap.is-gallery { aspect-ratio: 4 / 3; min-height: 0; }
+.gallery-track { display: flex; height: 100%; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
+.gallery-track::-webkit-scrollbar { display: none; }
+.gallery-track:focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; }
+.gallery-track .project-image { flex: 0 0 100%; width: 100%; min-width: 0; min-height: 0; object-fit: contain; scroll-snap-align: start; scroll-snap-stop: always; }
+.project:hover .gallery-track .project-image { transform: none; }
+.gallery-arrow { position: absolute; top: 50%; display: grid; width: 2.75rem; height: 2.75rem; padding: 0; place-items: center; border: 0; color: var(--paper); background: var(--ink); cursor: pointer; transform: translateY(-50%); transition: background .2s ease, color .2s ease; }
+.gallery-arrow svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 2; }
+.gallery-arrow.is-previous { left: 0; }
+.gallery-arrow.is-next { right: 0; }
+.gallery-arrow:hover { color: var(--ink); background: var(--paper); }
+.gallery-arrow:focus-visible { outline: 2px solid var(--paper); outline-offset: -5px; }
+.media-footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: .9rem; }
+.gallery-count { margin: 0; color: var(--muted); font-size: .78rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.video-button { margin-left: auto; padding: .7rem 1.1rem; border: 1px solid var(--ink); color: var(--paper); background: var(--ink); font-size: .82rem; font-weight: 600; text-decoration: none; transition: background .2s ease, color .2s ease; }
+.video-button:hover { color: var(--ink); background: transparent; }
+/* Touch screens swipe; the arrows would only cover the photo. */
+@media (hover: none) and (pointer: coarse) { .gallery-arrow { display: none; } }
 .organisation { margin: .15rem 0 1.1rem; }
 .project h2 { max-width: 15ch; margin: 0; font-size: clamp(1.95rem, 3.7vw, 3.7rem); font-weight: 700; line-height: 1; letter-spacing: -.021em; }
 .summary { margin: 1.4rem 0 0; max-width: 54ch; font-size: 1.1rem; line-height: 1.62; }
@@ -79,5 +100,5 @@ h1, h2, .project-meta, .organisation, .star-mark, .eyebrow, .hero-contact, .clos
 .timeline-featured { display: block; width: max-content; margin-top: .35rem; font-size: .64rem; font-weight: 700; font-style: italic; font-family: var(--font-text), Georgia, serif; }
 
 @media (max-width: 860px) { .hero { grid-template-columns: minmax(0, 1fr); align-content: center; gap: clamp(1.75rem, 6vw, 3rem); }.hero-portrait { max-width: 320px; height: clamp(260px, 38svh, 420px); } }
-@media (max-width: 720px) { .hero { min-height: 83svh; }.intro { display: block; }.intro .muted { margin-top: .4rem; }.project { padding-block: 3rem; }.project-grid { grid-template-columns: 1fr; gap: 1.5rem; }.project-image-wrap, .project-image { min-height: 270px; }.project-copy { max-width: 560px; }.project h2 { max-width: 18ch; }.timeline { padding-top: .7rem; }.timeline-item { flex-basis: 140px; min-height: 4.9rem; } }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; }.project-image { transition: none; } }
+@media (max-width: 720px) { .hero { min-height: 83svh; }.intro { display: block; }.intro .muted { margin-top: .4rem; }.project { padding-block: 3rem; }.project-grid { grid-template-columns: 1fr; gap: 1.5rem; }.project-image-wrap:not(.is-gallery), .project-image-wrap:not(.is-gallery) .project-image { min-height: 270px; }.project-copy { max-width: 560px; }.project h2 { max-width: 18ch; }.timeline { padding-top: .7rem; }.timeline-item { flex-basis: 140px; min-height: 4.9rem; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; }.project-image { transition: none; }.gallery-track { scroll-behavior: auto; } }

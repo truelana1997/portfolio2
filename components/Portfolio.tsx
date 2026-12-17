@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import ProjectMedia from '@/components/ProjectMedia';
 import { projects } from '@/content/projects';
 import { assetUrl } from '@/lib/basePath';
 
@@ -161,10 +162,7 @@ export default function Portfolio() {
               <p>{project.period}{project.periodIsEstimated && <sup>~</sup>}</p>
             </div>
             <div className="project-grid">
-              <div className="project-image-wrap">
-                <img src={assetUrl(project.image)} alt={project.imageAlt} className="project-image" />
-                {project.star && <span className="star-mark">Featured</span>}
-              </div>
+              <ProjectMedia project={project} />
               <div className="project-copy">
                 <p className="organisation">{project.organisation}</p>
                 <h2>{project.title}</h2>

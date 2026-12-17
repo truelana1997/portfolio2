@@ -6,7 +6,7 @@ Everything lives on a single route, `/`, rendered by one client component. A vis
 
 1. **Hero** — her name set large, one sentence naming real campaigns, her email and LinkedIn, and her portrait, on dark.
 2. **Intro** — one line on how to read the page, plus the note that `~` marks an unconfirmed date.
-3. **Projects** — the body of the site. One section per project: context and period, a cover image (with a ✦ badge if starred), then organisation, title, summary, and any publication links. Projects run straight on from one another, separated by a hairline.
+3. **Projects** — the body of the site. One section per project: context and period, a cover image or a sideways gallery of photos (with a badge if starred), a button to the campaign film if there is one, then organisation, title, summary, and any publication links. Projects run straight on from one another, separated by a hairline.
 4. **Closing** — end of the timeline, and a mailto contact.
 5. **Timeline rail** — fixed over the bottom of all of the above, running the full project list horizontally.
 
@@ -20,8 +20,9 @@ Next.js 16 App Router + TypeScript, plain CSS (no Tailwind), `output: 'export'` 
 
 - Single vertical scroll, reverse-chronological: newest project at the top, oldest at the bottom.
 - The project is the unit of content. University / Employment / Freelance / Personal are *attributes* of a project (`context`), not separate sections or sub-pages.
-- A project card shows only context, period, image, organisation, title, summary, and publication links. The `contribution`, `duration` and `outcome` fields are still in `projects.ts` but are deliberately **not rendered** — labelled `dt`/`dd` rows made the page look like a generated template. Don't reinstate them.
+- A project card shows only context, period, photos, video button, organisation, title, summary, and publication links. The `contribution`, `duration` and `outcome` fields are still in `projects.ts` but are deliberately **not rendered** — labelled `dt`/`dd` rows made the page look like a generated template. Don't reinstate them.
 - A fixed horizontal timeline rail at the bottom is the one signature interaction: it highlights the active project as you scroll and jumps to a project when clicked or tapped. Active tracking uses scroll position (not IntersectionObserver) because observer thresholds were unreliable on short mobile viewports.
+- A project with a `gallery` shows `image` first, then the gallery photos, in one sideways scroller: arrows at either side with a mouse, swipe on touch screens (arrows hidden). It loops in both directions. A `video` adds a button under the photos that opens the film in a new tab; films are never embedded.
 - Motion stays purposeful. No custom cursor, preloader, or layered parallax.
 
 ## Design
@@ -34,12 +35,14 @@ The frame carries no colour of its own: the campaign work is loud, so the page a
   - **Newsreader** (`--font-text`) for everything you read: hero sentence, summaries, publication links.
 - **Hero**: the name is sized from its own column (`container-type: inline-size` and `cqi`), not from the viewport. "Bachaliashvili" can't wrap, so viewport units let it run into the portrait on desktop and off the screen on phones. Keep that if you resize it.
 - **Projects** run on with a hairline between them and moderate padding; no cards, no gaps.
+- **Galleries** use a fixed 4:3 frame and fit photos whole (`object-fit: contain`), because much of the artwork has lettering near its edges.
 - **Rail**: items share the width on wide screens (118–200px each) and the rail scrolls horizontally once they no longer fit (phones use 140px items).
 
 ## Files
 
 - `content/projects.ts` — all content, newest first. Add projects here.
 - `components/Portfolio.tsx` — the page and the timeline rail logic.
+- `components/ProjectMedia.tsx` — a project's photos, gallery arrows, and video button.
 - `app/globals.css` — the entire visual system (palette, type, layout).
 - `app/layout.tsx` — font loading and page metadata.
 - `lib/basePath.ts` — `assetUrl()`, the base-path prefix for files in `public/`.
