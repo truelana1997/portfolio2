@@ -4,10 +4,10 @@ The personal portfolio of Lana Bachaliashvili, a PR and account manager. It pres
 
 Everything lives on a single route, `/`, rendered by one client component. A visitor moves through it in this order:
 
-1. **Hero** — her name set large, one sentence naming real campaigns, her email and LinkedIn, and her portrait, on dark.
+1. **Hero** — her name set large, her email and LinkedIn, then her introduction in her own words (first person; don't rewrite it) as a zigzag of paragraphs and pictures, on dark. The portrait is out for now.
 2. **Intro** — one line on how to read the page, plus the note that `~` marks an unconfirmed date.
-3. **Projects** — the body of the site. One section per project: context and period, a cover image or a sideways gallery of photos (with a badge if starred), a button to the campaign film if there is one, then organisation, title, summary, and any publication links. Projects run straight on from one another, separated by a hairline.
-4. **Closing** — end of the timeline, and a mailto contact.
+3. **Projects** — the body of the site. One section per project: its context, a cover image or a sideways gallery of photos (with a badge if starred), a button to the campaign film if there is one, then title, year, agency, client, an About text, and any publication links. Projects run straight on from one another, separated by a hairline.
+4. **Cannes Young Lions** — the two competition entries, side by side in one dark box.
 5. **Timeline rail** — fixed over the bottom of all of the above, running the full project list horizontally.
 
 A deliberate rebuild — the previous site (`../portfolio1`, a fork of Bettina Sosa's portfolio) is a content source only. **Do not port code, components, or styling from it.**
@@ -19,30 +19,35 @@ Next.js 16 App Router + TypeScript, plain CSS (no Tailwind), `output: 'export'` 
 ## Shape of the site
 
 - Single vertical scroll, reverse-chronological: newest project at the top, oldest at the bottom.
-- The project is the unit of content. University / Employment / Freelance / Personal are *attributes* of a project (`context`), not separate sections or sub-pages.
-- A project card shows only context, period, photos, video button, organisation, title, summary, and publication links. The `contribution`, `duration` and `outcome` fields are still in `projects.ts` but are deliberately **not rendered** — labelled `dt`/`dd` rows made the page look like a generated template. Don't reinstate them.
+- The project is the unit of content. University / Creative Agency / Freelance / Personal are *attributes* of a project (`context`), not separate sections or sub-pages. The one exception is the two Young Lions competitions (`youngLions` in `projects.ts`): they sit together in a dark box of their own after the projects, oldest first (national gold, then the Cannes bronze), each with its medal as a paper label, and the rail gives the box one starred stop at its end.
+- A project card shows only context, photos, video button, title, Year (`period`), Agency, Client, About (`summary`; a blank line starts a new paragraph and a single line break a new line, as in a list, and only the first shows until a Read more button opens the rest — not a scrolling box, which traps the wheel and touch scrolling) and publication links. Agency and Client are left out when not known, and a project without photos shows a "Photos to come" frame. The `contribution`, `duration` and `outcome` fields are still in `projects.ts` but are deliberately **not rendered**. Keep Year, Agency and Client on one short line, not a stack of labelled rows: that made the page look like a generated template.
 - A fixed horizontal timeline rail at the bottom is the one signature interaction: it highlights the active project as you scroll and jumps to a project when clicked or tapped. Active tracking uses scroll position (not IntersectionObserver) because observer thresholds were unreliable on short mobile viewports.
-- A project with a `gallery` shows `image` first, then the gallery photos, in one sideways scroller: arrows at either side with a mouse, swipe on touch screens (arrows hidden). It loops in both directions. A `video` adds a button under the photos that opens the film in a new tab; films are never embedded.
+- A project with more than one entry in `photos` shows them in one sideways scroller, the first as its cover: arrows at either side with a mouse, swipe on touch screens (arrows hidden). It loops in both directions. A `video` adds a button under the photos that opens the film in a new tab. With `videoOpens` (YouTube links only; every agency project with a film so far); `films` adds further YouTube films as slides after the photos, and a photo with a `clip` (an mp4 of our own in `public/videos/`, H.264 so every browser plays it) is that film's poster, played in place. Only one film plays at a time the film is the gallery's first slide instead: its poster and a Play film button, and the player loads only on that click and is taken away when the gallery moves on. Nothing plays by itself.
 - Motion stays purposeful. No custom cursor, preloader, or layered parallax.
 
 ## Design
 
 The frame carries no colour of its own: the campaign work is loud, so the page around it stays quiet and the only colour comes from the project images. **No accent colour.** Emphasis is inversion (paper on ink), never a tinted chip or a coloured highlight.
 
-- **Palette** (custom properties in `app/globals.css`): `--paper #dfe1dc` (page), `--ink #191b19` (text, active states, badges), `--deep #20231f` (the dark hero and closing fields), `--muted #5f6964` (labels, secondary text), `--line` ink at 18% (hairlines).
+- **Palette** (custom properties in `app/globals.css`): `--paper #dfe1dc` (page), `--ink #191b19` (text, active states, badges), `--deep #20231f` (the dark hero and the Young Lions box), `--muted #5f6964` (labels, secondary text), `--line` ink at 18% (hairlines).
 - **Type**, loaded with `next/font` in `app/layout.tsx` and self-hosted in the static export:
-  - **Archivo** (`--font-display`), set wide with `font-variation-settings: 'wdth' 116`, for everything structural: headings, labels, project meta, the rail, links in the hero and closing.
-  - **Newsreader** (`--font-text`) for everything you read: hero sentence, summaries, publication links.
+  - **Archivo** (`--font-display`), set wide with `font-variation-settings: 'wdth' 116`, for everything structural: headings, labels, project meta, the rail, links in the hero.
+  - **Shantell Sans** (`--font-text`), hand-lettered, for everything you read: the introduction, summaries, publication links. Chosen over Comic Sans, which can't be self-hosted and is missing on many phones.
 - **Hero**: the name is sized from its own column (`container-type: inline-size` and `cqi`), not from the viewport. "Bachaliashvili" can't wrap, so viewport units let it run into the portrait on desktop and off the screen on phones. Keep that if you resize it.
+- **Introduction**: each paragraph starts or ends with a picture, alternating sides. Pictures are bordered like prints and slightly tilted; a `cutout` (the ladybug) has a transparent background and no border, and keeps a thin light edge because its black crayon would vanish on the dark page. Several `photos` on one paragraph lie in a pile, each at its own angle; an arrow under it (or a click on it) sends the top one to the bottom, looping. An `aside` adds one more picture on the other side of the text, set a little higher (below the text when there is no room). On wide screens the rows slide up into each other's empty corners (negative top margins per row in `globals.css`), because the page had become too long to scroll: check for overlaps at 1101px and up when adding a row or a longer text. Paragraphs still waiting for a picture run as plain text. A paragraph's `sound` makes some of its words play a clip on click (“it is tiiimeee”); nothing ever plays by itself.
 - **Projects** run on with a hairline between them and moderate padding; no cards, no gaps.
-- **Galleries** use a fixed 4:3 frame and fit photos whole (`object-fit: contain`), because much of the artwork has lettering near its edges.
+- **Galleries** fill their frame. Each project sets the frame's shape (`frame`, 4:3 by default) to suit most of its photos, and two photos in brackets share a slide side by side, so upright posters pair up into a wide frame. A slide within about 12% of the frame's shape is trimmed to fill it (about 6% a side, which keeps clear of lettering at the edges); one further off is shown whole on a blurred, enlarged copy of itself (`.gallery-fill`), unless its photo is marked `crop` (nothing near its edges). Don't trim harder to get rid of the blur: much of the artwork has lettering near its edges. Each photo carries its `width` and `height`; take them from the file when adding one.
 - **Rail**: items share the width on wide screens (118–200px each) and the rail scrolls horizontally once they no longer fit (phones use 140px items).
 
 ## Files
 
 - `content/projects.ts` — all content, newest first. Add projects here.
+- `content/introduction.ts` — the introduction, paragraph by paragraph, with its pictures (`public/images/intro/`).
 - `components/Portfolio.tsx` — the page and the timeline rail logic.
 - `components/ProjectMedia.tsx` — a project's photos, gallery arrows, and video button.
+- `components/ProjectAbout.tsx` — a project's About text and its Read more button.
+- `components/PhotoStack.tsx` — an introduction picture, or a pile of them with its arrow.
+- `components/SoundWords.tsx` — words that play a clip (`public/audio/`).
 - `app/globals.css` — the entire visual system (palette, type, layout).
 - `app/layout.tsx` — font loading and page metadata.
 - `lib/basePath.ts` — `assetUrl()`, the base-path prefix for files in `public/`.

@@ -1,8 +1,12 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import PhotoStack from '@/components/PhotoStack';
+import ProjectAbout from '@/components/ProjectAbout';
 import ProjectMedia from '@/components/ProjectMedia';
-import { projects } from '@/content/projects';
+import SoundWords from '@/components/SoundWords';
+import { introduction } from '@/content/introduction';
+import { projects, youngLions } from '@/content/projects';
 import { assetUrl } from '@/lib/basePath';
 
 const EMAIL = 'lanabachaliashvili@gmail.com';
@@ -20,8 +24,15 @@ const JUMP_DRIFT_PX = 80;
 // No scroll events for this long means the page has come to rest.
 const SETTLE_MS = 300;
 
+// The timeline rail's stops: every project, then the Young Lions box as one.
+const LIONS_ID = 'young-lions';
+const stops = [
+  ...projects.map(({ id, title, period, star }) => ({ id, title, date: period.replace(' · estimated', ''), star })),
+  { id: LIONS_ID, title: 'Cannes Young Lions', date: '2024', star: true },
+];
+
 export default function Portfolio() {
-  const [activeId, setActiveId] = useState(projects[0].id);
+  const [activeId, setActiveId] = useState(stops[0].id);
   const timelineRef = useRef<HTMLElement>(null);
   // A click animates the page past every section on the way to its target. The
   // marker holds the clicked project for as long as the page keeps closing in on
@@ -41,9 +52,9 @@ export default function Portfolio() {
       // images load and shift the page. Unlike an intersection observer, this
       // works for very tall cards and on short mobile viewports.
       const readingLine = window.innerHeight * 0.38;
-      const rects = projects.map((project) => document.getElementById(`project-${project.id}`)?.getBoundingClientRect());
+      const rects = stops.map((stop) => document.getElementById(`project-${stop.id}`)?.getBoundingClientRect());
       const tops = rects.map((rect) => rect?.top ?? Infinity);
-      const last = projects.length - 1;
+      const last = stops.length - 1;
 
       // The deepest project whose top has passed a given line.
       const deepestAbove = (line: number) => {
@@ -56,7 +67,7 @@ export default function Portfolio() {
       // item and then slide back to where the previous one had been.
       const rail = timelineRef.current;
       const items = rail?.querySelectorAll<HTMLElement>('.timeline-item');
-      if (rail && items?.length === projects.length) {
+      if (rail && items?.length === stops.length) {
         const index = deepestAbove(readingLine);
         const end = index < last ? tops[index + 1] : rects[last]?.bottom ?? Infinity;
         const progress = Math.min(1, Math.max(0, (readingLine - tops[index]) / (end - tops[index])));
@@ -74,9 +85,9 @@ export default function Portfolio() {
       const toBottom = document.documentElement.scrollHeight - window.innerHeight - window.scrollY;
 
       setActiveId((currentId) => {
-        const current = projects.findIndex((project) => project.id === currentId);
-        if (toBottom <= (current === last ? HYSTERESIS_PX : ARRIVED_PX)) return projects[last].id;
-        return projects[Math.min(Math.max(current, advanceIndex), retreatIndex)].id;
+        const current = stops.findIndex((stop) => stop.id === currentId);
+        if (toBottom <= (current === last ? HYSTERESIS_PX : ARRIVED_PX)) return stops[last].id;
+        return stops[Math.min(Math.max(current, advanceIndex), retreatIndex)].id;
       });
     };
 
@@ -134,13 +145,34 @@ export default function Portfolio() {
   return (
     <main>
       <header className="hero" id="top">
-        <div className="hero-text">
-          <h1>Lana<br />Bachaliashvili</h1>
-          <p className="hero-copy">PR and account manager. Campaigns for UN Women, Radio Free Europe/Radio Liberty and RAVI, and two Young Lions medals in PR.</p>
+        <div className="hero-head">
+          <div className="hero-text">
+            <h1>Lana<br />Bachaliashvili</h1>
+          </div>
           <ul className="hero-contact">
             <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
             <li><a href={`https://${LINKEDIN}`} target="_blank" rel="noopener noreferrer">{LINKEDIN}</a></li>
           </ul>
+        </div>
+        <div className="story">
+          {introduction.map(({ text, photos, aside, sound }, index) => {
+            const startsWithPicture = index % 2 === 0;
+            const pictures = photos && <PhotoStack photos={photos} side={startsWithPicture ? 'left' : 'right'} />;
+            const [before, after] = sound ? text.split(sound.words) : [text, ''];
+            return (
+              <div key={text} className={`story-row ${photos ? 'has-photo' : ''} ${startsWithPicture ? 'starts-with-photo' : ''} ${aside ? 'has-aside' : ''}`}>
+                {startsWithPicture && pictures}
+                <div className="story-text">
+                  {index === 0 && <p className="story-greeting">Hey, I’m Lana,</p>}
+                  {/* The words that play a sound keep their quote marks on the same line. */}
+                  <p>{sound ? <>{before.slice(0, -1)}<span className="keep-together">{before.slice(-1)}<SoundWords {...sound} />{after.slice(0, 1)}</span>{after.slice(1)}</> : text}</p>
+                </div>
+                {!startsWithPicture && pictures}
+                {aside && <PhotoStack photos={[aside]} side="right" />}
+              </div>
+            );
+          })}
+          <p>Here you can find my projects</p>
         </div>
       </header>
 
@@ -159,14 +191,18 @@ export default function Portfolio() {
           >
             <div className="project-meta">
               <p>{project.context}</p>
-              <p>{project.period}{project.periodIsEstimated && <sup>~</sup>}</p>
             </div>
             <div className="project-grid">
               <ProjectMedia project={project} />
               <div className="project-copy">
-                <p className="organisation">{project.organisation}</p>
                 <h2>{project.title}</h2>
-                <p className="summary">{project.summary}</p>
+                <dl className="project-facts">
+                  <div><dt>Year</dt><dd>{project.period.replace(' · estimated', '')}{project.periodIsEstimated && <sup>~</sup>}</dd></div>
+                  {project.agency && <div><dt>Agency</dt><dd>{project.agency}</dd></div>}
+                  {project.client && <div><dt>Client</dt><dd>{project.client}</dd></div>}
+                </dl>
+                <h3 className="about-label">About</h3>
+                <ProjectAbout text={project.summary} />
                 {project.publications && (
                   <ul className="publications">
                     {project.publications.map((publication) => (
@@ -182,21 +218,53 @@ export default function Portfolio() {
         ))}
       </div>
 
+      {/* Competitions, kept out of the run of projects: one box, oldest first. */}
+      <section id={`project-${LIONS_ID}`} className="lions" tabIndex={-1} aria-labelledby="lions-title">
+        <p className="eyebrow">Competitions</p>
+        <h2 id="lions-title">Cannes Young Lions</h2>
+        <p className="lions-lead">Gold at the national round in Georgia, then bronze in Cannes — both in PR.</p>
+        <div className="lions-entries">
+          {youngLions.map((entry) => (
+            <article key={entry.id} id={`lion-${entry.id}`} className="lion">
+              {entry.photos?.flat().slice(0, 1).map((photo) => (
+                <img key={photo.src} className="lion-image" src={assetUrl(photo.src)} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" />
+              ))}
+              {entry.award && <p className="lion-award">{entry.award}</p>}
+              <h3>{entry.title}</h3>
+              <dl className="project-facts">
+                <div><dt>Date</dt><dd>{entry.period}</dd></div>
+                {entry.client && <div><dt>Client</dt><dd>{entry.client}</dd></div>}
+              </dl>
+              <ProjectAbout text={entry.summary} />
+              {entry.publications && (
+                <ul className="publications">
+                  {entry.publications.map((publication) => (
+                    <li key={publication.href}>
+                      <a href={assetUrl(publication.href)} target="_blank" rel="noopener noreferrer">{publication.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </article>
+          ))}
+        </div>
+      </section>
+
       <nav className="timeline" aria-label="Project timeline" ref={timelineRef}>
         <div className="timeline-track">
-          {projects.map((project, index) => (
+          {stops.map((stop) => (
             <button
               type="button"
-              key={project.id}
-              data-timeline-id={project.id}
-              className={`timeline-item ${activeId === project.id ? 'is-active' : ''} ${project.star ? 'is-starred' : ''}`}
-              onClick={() => jumpTo(project.id)}
-              aria-current={activeId === project.id ? 'step' : undefined}
+              key={stop.id}
+              data-timeline-id={stop.id}
+              className={`timeline-item ${activeId === stop.id ? 'is-active' : ''} ${stop.star ? 'is-starred' : ''}`}
+              onClick={() => jumpTo(stop.id)}
+              aria-current={activeId === stop.id ? 'step' : undefined}
             >
-              <span className="timeline-dot" aria-hidden>{project.star ? '✦' : ''}</span>
-              <span className="timeline-label">{project.title}</span>
-              <span className="timeline-date">{project.period.replace(' · estimated', '')}</span>
-              {project.star && <span className="timeline-featured">Featured</span>}
+              <span className="timeline-dot" aria-hidden>{stop.star ? '✦' : ''}</span>
+              <span className="timeline-label">{stop.title}</span>
+              <span className="timeline-date">{stop.date}</span>
+              {stop.star && <span className="timeline-featured">Featured</span>}
             </button>
           ))}
         </div>

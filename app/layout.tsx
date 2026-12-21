@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Archivo, Newsreader } from 'next/font/google';
+import { Archivo, Shantell_Sans } from 'next/font/google';
 import './globals.css';
 
 // Self-hosted at build time by next/font, so the static export carries the
@@ -12,8 +12,11 @@ const archivo = Archivo({
   display: 'swap'
 });
 
-const newsreader = Newsreader({
+// Hand-lettered, for a personal tone. INFM makes the letters less regular and
+// BNCE lifts them off the baseline; globals.css sets how much of each.
+const shantell = Shantell_Sans({
   subsets: ['latin'],
+  axes: ['INFM', 'BNCE'],
   style: ['normal', 'italic'],
   variable: '--font-text',
   display: 'swap'
@@ -26,7 +29,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${archivo.variable} ${newsreader.variable}`}>
+    <html lang="en" className={`${archivo.variable} ${shantell.variable}`}>
       <body>{children}</body>
     </html>
   );

@@ -1,5 +1,5 @@
 /* Typefaces are loaded in app/layout.tsx via next/font and exposed as
-   --font-display (Archivo) and --font-text (Newsreader). */
+   --font-display (Archivo) and --font-text (Shantell Sans). */
 
 /* The page carries no colour of its own. Lana's campaign work is loud — orange
    boards, purple lettering, red judo mats — so the frame around it is a cool
@@ -12,41 +12,106 @@
 :root { --rail-clearance: calc(8rem + env(safe-area-inset-bottom)); }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--font-text), Georgia, serif; font-size: 1.0625rem; line-height: 1.62; }
+body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--font-text), 'Comic Sans MS', cursive; font-size: 1.0625rem; line-height: 1.62; font-variation-settings: 'INFM' 60, 'BNCE' 8; }
 button, a { font: inherit; }
 a { color: inherit; }
 
 /* Two voices: Archivo, widened, for anything structural — headings, labels,
-   controls. Newsreader for anything you actually read. */
-h1, h2, .project-meta, .organisation, .star-mark, .eyebrow, .hero-contact, .closing a, .gallery-count, .video-button, .timeline-item { font-family: var(--font-display), 'Helvetica Neue', Arial, sans-serif; font-variation-settings: 'wdth' 116; }
-.project-meta, .organisation, .eyebrow { font-size: .78rem; font-weight: 600; letter-spacing: .005em; color: var(--muted); }
+   controls. Shantell Sans, a hand-lettered face, for anything you actually read. */
+h1, h2, .project-meta, .project-facts, .about-label, .star-mark, .eyebrow, .hero-contact, .closing a, .gallery-count, .video-button, .timeline-item { font-family: var(--font-display), 'Helvetica Neue', Arial, sans-serif; font-variation-settings: 'wdth' 116; }
+.project-meta, .eyebrow, .project-facts dt, .about-label { font-size: .78rem; font-weight: 600; letter-spacing: .005em; color: var(--muted); }
 
-.hero { min-height: 92svh; padding: clamp(1.5rem, 5vw, 5rem); display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: clamp(2rem, 6vw, 6rem); background: var(--deep); color: var(--paper); }
+/* Clipped sideways because a photo leaving its pile can pass the screen edge. */
+.hero { overflow-x: clip; min-height: 92svh; padding: clamp(1.5rem, 3.5vw, 3.25rem) clamp(1.5rem, 5vw, 5rem); background: var(--deep); color: var(--paper); }
 /* The surname is one long unbreakable word, about 7.7em wide in Archivo at this
    width. Sizing it from the text column (cqi), not the viewport, keeps it inside
    that column at every width instead of running into the portrait or off a
    phone screen. */
 .hero-text { container-type: inline-size; }
-.hero h1 { margin: 0 0 1.75rem; font-size: clamp(2rem, 12.6cqi, 6.6rem); font-weight: 800; line-height: .9; letter-spacing: -.022em; }
-.hero-copy { max-width: 44ch; margin: 0; color: #c3c8c2; font-size: clamp(1.05rem, 1.35vw, 1.22rem); line-height: 1.58; }
+.hero h1 { margin: 0; font-size: clamp(2rem, 12.6cqi, 6.6rem); font-weight: 800; line-height: .9; letter-spacing: -.022em; }
+/* Name and contact links share a line while both fit. */
+.hero-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 1.5rem 3rem; }
+/* Lana's introduction: paragraphs and pictures in a zigzag, like a page from an
+   album. The pictures are bordered like prints and sit slightly askew. `--pic`
+   and `--aside` are the widths of a row's picture and of its second one. */
+.story { --pic: clamp(18rem, 26vw, 23rem); --aside: clamp(13rem, 19vw, 17rem); margin-top: clamp(1.75rem, 3.5vw, 3rem); color: #d3d7d1; font-size: clamp(1.12rem, 1.6vw, 1.4rem); line-height: 1.6; }
+.story p { max-width: 46ch; margin: 0; }
+.story .story-greeting { margin-bottom: .6rem; color: var(--paper); font-size: 1.5em; line-height: 1.2; }
+.story-row { max-width: 58rem; margin-block: 1.75rem; }
+.story-row.has-photo { display: grid; grid-template-columns: minmax(0, 1fr) var(--pic); align-items: center; gap: clamp(1.75rem, 3.5vw, 3.25rem); }
+.story-row.has-photo.starts-with-photo { grid-template-columns: var(--pic) minmax(0, 1fr); }
+/* The greeting and the ladybug open the page together. */
+.story .story-row:first-child { grid-template-columns: auto minmax(0, 1fr); align-items: start; margin-top: 0; }
+.story-row:first-child .story-text { padding-top: 1.25rem; }
+/* Picture, text, picture: this row may run wider than the rest, and the second
+   picture sits a little higher than the first. */
+.story-row.has-aside { max-width: 86rem; }
+.story-row.has-aside.starts-with-photo { grid-template-columns: var(--pic) minmax(0, 1fr) var(--aside); }
+.has-aside > :last-child { align-self: start; margin-top: -2.5rem; }
+/* Upright pictures are held to a height, so they do not tower over a short
+   paragraph; they keep to the outer edge of the zigzag. */
+.story-photos { --outer: end; }
+.story-photos.is-left { --outer: start; }
+.story-pile { display: grid; align-items: center; justify-items: var(--outer); }
+.story-pile img { display: block; grid-area: 1 / 1; z-index: var(--layer); width: auto; max-width: 100%; height: auto; max-height: 22rem; border: .55rem solid var(--paper); rotate: var(--tilt); }
+/* Cut out along its own outline, with a light edge in the picture itself. */
+.story-pile .is-cutout { max-height: 16rem; border: 0; }
+/* A pile of prints, loosely centred so the ones beneath show around the top
+   one. `isolation` keeps the layering inside the pile. */
+.is-pile .story-pile { justify-items: center; isolation: isolate; cursor: pointer; }
+.is-pile .story-pile img { box-shadow: 0 .15rem .9rem rgba(0,0,0,.45); }
+.story-pile .is-leaving { animation: to-bottom .6s ease-in-out; }
+@keyframes to-bottom {
+  0% { z-index: var(--above); }
+  50% { z-index: var(--above); translate: 62% 0; rotate: calc(var(--tilt) + 7deg); }
+  50.1% { z-index: var(--layer); }
+}
+.story-next { display: grid; width: 5.5rem; height: 2.75rem; margin: .5rem auto 0; padding: 0; place-items: center; border: 0; color: var(--paper); background: none; cursor: pointer; }
+.story-next svg { width: 4rem; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; transition: translate .2s ease; }
+.story-next:hover svg { translate: .4rem 0; }
+.story-next:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
+/* Words that play a sound: underlined, with a note so it comes as no surprise,
+   and inverted for as long as they play. */
+.sound-words { padding: 0 .2em; margin-inline: -.2em; border: 0; color: var(--paper); background: none; white-space: nowrap; text-decoration: underline dotted; text-decoration-thickness: 1.5px; text-underline-offset: .25em; cursor: pointer; transition: background .2s ease, color .2s ease; }
+.sound-words svg { width: .7em; margin-left: .3em; vertical-align: -.02em; fill: currentColor; stroke: currentColor; stroke-width: 1.6; }
+.sound-words path { fill: none; }
+.sound-words:hover, .sound-words.is-playing { color: var(--deep); background: var(--paper); }
+.sound-words:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
+.keep-together { white-space: nowrap; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* The portrait is cropped to an upright rectangle rather than shown as a round
    avatar: it reads as a photograph on the page, not as a profile widget. */
 .hero-portrait { width: 100%; height: clamp(340px, 68svh, 760px); object-fit: cover; object-position: 50% 26%; display: block; background: #2a332c; }
-.hero-contact { margin: 2.25rem 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: .5rem; font-size: .95rem; font-weight: 500; }
+.hero-contact { margin: 0 0 .5rem; padding: 0; list-style: none; display: flex; flex-direction: column; gap: .5rem; font-size: .95rem; font-weight: 500; }
 .hero-contact a { width: max-content; max-width: 100%; padding-bottom: .2rem; border-bottom: 1px solid rgba(223,225,220,.4); color: var(--paper); text-decoration: none; overflow-wrap: anywhere; transition: border-color .2s ease; }
 .hero-contact a:hover { border-bottom-color: var(--paper); }
 
-.intro { display: flex; justify-content: space-between; gap: 2rem; padding: 1.9rem clamp(1.5rem, 5vw, 5rem); border-bottom: 1px solid var(--line); font-size: .98rem; }
+.intro { display: flex; justify-content: space-between; gap: 2rem; padding: 1.25rem clamp(1.5rem, 5vw, 5rem); border-bottom: 1px solid var(--line); font-size: .98rem; }
 .intro p { margin: 0; } .muted { color: var(--muted); }
 
-.projects { padding-bottom: var(--rail-clearance); }
-.project { scroll-margin-top: 3rem; padding: clamp(2.75rem, 5.5vw, 5rem) clamp(1.5rem, 5vw, 5rem); }
+.projects { padding-bottom: clamp(1rem, 2vw, 2rem); }
+/* The Young Lions box: competitions, set apart on the dark of the hero. Its
+   colours are the page's own, inverted; the medal is a paper label. */
+.lions { scroll-margin-top: 0; padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.5rem, 5vw, 5rem); padding-bottom: calc(var(--rail-clearance) + clamp(1.5rem, 3vw, 2.5rem)); color: var(--paper); background: var(--deep); }
+.lions .eyebrow, .lions .project-facts dt { color: #8b958c; }
+.lions h2 { margin: .6rem 0 0; font-size: clamp(2.4rem, 5.4vw, 4.8rem); font-weight: 800; line-height: .94; letter-spacing: -.022em; }
+.lions-lead { max-width: 46ch; margin: 1rem 0 0; color: rgba(223, 225, 220, .82); font-size: 1.1rem; }
+.lions-entries { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 4rem); margin-top: clamp(2rem, 4vw, 3rem); }
+.lion-image { display: block; width: 100%; height: auto; }
+.lion-award { display: inline-block; margin: 1.25rem 0 0; padding: .35rem .65rem; color: var(--deep); background: var(--paper); font-family: var(--font-display), 'Helvetica Neue', Arial, sans-serif; font-variation-settings: 'wdth' 116; font-size: .78rem; font-weight: 700; }
+.lion h3 { margin: .8rem 0 0; font-family: var(--font-display), 'Helvetica Neue', Arial, sans-serif; font-variation-settings: 'wdth' 116; font-size: clamp(1.45rem, 2.3vw, 2.1rem); font-weight: 700; line-height: 1.04; letter-spacing: -.015em; }
+.lion .project-facts { margin-top: 1rem; }
+.lions .read-more, .lions .publications a { border-bottom-color: var(--paper); color: var(--paper); }
+.lions .read-more:hover, .lions .publications a:hover { color: var(--deep); background: var(--paper); }
+.lions .read-more:focus-visible { outline-color: var(--paper); }
+@media (max-width: 900px) { .lions-entries { grid-template-columns: minmax(0, 1fr); } }
+.project { scroll-margin-top: 3rem; padding: clamp(2rem, 3vw, 2.75rem) clamp(1.5rem, 5vw, 5rem); }
 .project + .project { border-top: 1px solid var(--line); }
-.project-meta { display: flex; justify-content: space-between; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+.project-meta { display: flex; justify-content: space-between; padding-bottom: .75rem; border-bottom: 1px solid var(--line); }
 .project-meta p { margin: 0; }
-.project-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(270px, .75fr); gap: clamp(2rem, 6vw, 7rem); padding-top: 1.4rem; }
-.project-image-wrap { position: relative; min-height: 360px; background: #cdd0ca; overflow: hidden; }
-.project-image { width: 100%; height: 100%; min-height: 360px; object-fit: cover; display: block; transition: transform .6s ease; }
+.project-grid { display: grid; grid-template-columns: min(38rem, 48%) minmax(0, 1fr); gap: clamp(2rem, 4vw, 4rem); padding-top: 1.25rem; }
+.project-image-wrap { position: relative; min-height: 300px; background: #cdd0ca; overflow: hidden; }
+.project-image { width: 100%; height: 100%; min-height: 300px; object-fit: cover; display: block; transition: transform .6s ease; }
 .project:hover .project-image { transform: scale(1.025); }
 /* Inverted, not tinted — the badge borrows the page's ink rather than adding a
    colour that would argue with the campaign artwork behind it. */
@@ -58,7 +123,21 @@ h1, h2, .project-meta, .organisation, .star-mark, .eyebrow, .hero-contact, .clos
 .gallery-track { display: flex; height: 100%; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
 .gallery-track::-webkit-scrollbar { display: none; }
 .gallery-track:focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; }
-.gallery-track .project-image { flex: 0 0 100%; width: 100%; min-width: 0; min-height: 0; object-fit: contain; scroll-snap-align: start; scroll-snap-stop: always; }
+.gallery-slide { position: relative; display: flex; flex: 0 0 100%; min-width: 0; overflow: hidden; scroll-snap-align: start; scroll-snap-stop: always; }
+.gallery-slide .project-image { position: relative; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+/* Photos that fill the frame share it by their own widths (flex-grow is set to
+   each one's shape), with a hairline of the frame between a pair, like two
+   prints laid side by side. */
+.gallery-slide.is-filled { gap: .3rem; }
+.gallery-slide.is-filled .project-image { flex: 1 1 0; width: 0; object-fit: cover; }
+/* A clip's half of a pair: the cell takes the clip's share of the width, and
+   holds its play button. */
+.clip-cell { position: relative; display: flex; flex: 1 1 0; width: 0; min-width: 0; }
+.clip-cell .project-image { flex: 1 1 0; width: 100%; }
+/* The photo's own colours, blurred, fill what the photo leaves of the frame.
+   Enlarged so the blur's faded edge stays outside the frame, and dimmed a
+   little so the sharp photo stands forward. */
+.gallery-fill { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(22px) saturate(1.1) brightness(.88); transform: scale(1.2); }
 .project:hover .gallery-track .project-image { transform: none; }
 .gallery-arrow { position: absolute; top: 50%; display: grid; width: 2.75rem; height: 2.75rem; padding: 0; place-items: center; border: 0; color: var(--paper); background: var(--ink); cursor: pointer; transform: translateY(-50%); transition: background .2s ease, color .2s ease; }
 .gallery-arrow svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 2; }
@@ -70,11 +149,30 @@ h1, h2, .project-meta, .organisation, .star-mark, .eyebrow, .hero-contact, .clos
 .gallery-count { margin: 0; color: var(--muted); font-size: .78rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 .video-button { margin-left: auto; padding: .7rem 1.1rem; border: 1px solid var(--ink); color: var(--paper); background: var(--ink); font-size: .82rem; font-weight: 600; text-decoration: none; transition: background .2s ease, color .2s ease; }
 .video-button:hover { color: var(--ink); background: transparent; }
-/* Touch screens swipe; the arrows would only cover the photo. */
-@media (hover: none) and (pointer: coarse) { .gallery-arrow { display: none; } }
-.organisation { margin: .15rem 0 1.1rem; }
-.project h2 { max-width: 15ch; margin: 0; font-size: clamp(1.95rem, 3.7vw, 3.7rem); font-weight: 700; line-height: 1; letter-spacing: -.021em; }
-.summary { margin: 1.4rem 0 0; max-width: 54ch; font-size: 1.1rem; line-height: 1.62; }
+/* A film that opens a gallery: its poster, and a play button in the page's ink. */
+.gallery-slide.is-film { background: var(--ink); }
+.gallery-slide.is-film .project-image { object-fit: cover; }
+.gallery-slide.is-film .project-image.is-whole { object-fit: contain; }
+.gallery-slide.is-film iframe { width: 100%; height: 100%; border: 0; }
+.film-play { position: absolute; left: 50%; bottom: 1rem; display: flex; white-space: nowrap; align-items: center; gap: .55rem; padding: .85rem 1.25rem; border: 1px solid var(--ink); color: var(--paper); background: var(--ink); font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer; transform: translateX(-50%); transition: background .2s ease, color .2s ease; }
+.film-play svg { width: 1.1rem; height: 1.1rem; fill: currentColor; }
+.film-play:hover { color: var(--ink); background: var(--paper); }
+.film-play:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
+/* Touch screens swipe; the arrows would only cover the photo. A playing film
+   takes the swipe for itself, so then the arrows come back. */
+@media (hover: none) and (pointer: coarse) { .gallery-arrow { display: none; } .is-playing .gallery-arrow { display: grid; } }
+.project h2 { max-width: 18ch; margin: 0; font-size: clamp(1.95rem, 3.7vw, 3.7rem); font-weight: 700; line-height: 1; letter-spacing: -.021em; }
+.project-facts { display: flex; flex-wrap: wrap; gap: .9rem 2.25rem; margin: 1.25rem 0 0; }
+.project-facts dd { margin: .2rem 0 0; font-size: .92rem; font-weight: 600; }
+.about-label { margin: 1.5rem 0 0; }
+.summary + .summary, [hidden] + .summary, .summary ~ div > .summary:first-child { margin-top: .9rem; }
+/* Inverted on hover, like the publication links; never a coloured button. */
+.read-more { margin-top: 1rem; padding: 0 0 .15rem; border: 0; border-bottom: 2px solid var(--ink); color: var(--ink); background: none; font-family: var(--font-display), 'Helvetica Neue', Arial, sans-serif; font-variation-settings: 'wdth' 116; font-size: .82rem; font-weight: 600; cursor: pointer; transition: background .2s ease, color .2s ease; }
+.read-more:hover { color: var(--paper); background: var(--ink); }
+.read-more:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+/* A project still waiting for its photos keeps the frame, so the card lines up. */
+.photos-to-come { display: grid; place-items: center; height: 100%; min-height: inherit; margin: 0; color: var(--muted); font-size: .95rem; }
+.summary { margin: .35rem 0 0; max-width: 54ch; white-space: pre-line; font-size: 1.1rem; line-height: 1.62; }
 .publications { display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; margin: 1.9rem 0 0; padding: 0; list-style: none; font-size: .95rem; }
 .publications a { padding-bottom: .15rem; border-bottom: 2px solid var(--ink); text-decoration: none; transition: background .2s ease, color .2s ease; }
 .publications a:hover { color: var(--paper); background: var(--ink); }
@@ -97,8 +195,19 @@ h1, h2, .project-meta, .organisation, .star-mark, .eyebrow, .hero-contact, .clos
 .timeline-item.is-active .timeline-dot { color: var(--ink); background: var(--paper); }
 .timeline-label { display: block; overflow: hidden; font-size: .74rem; font-weight: 700; line-height: 1.15; letter-spacing: -.004em; text-overflow: ellipsis; white-space: nowrap; }
 .timeline-date { display: block; margin-top: .3rem; font-size: .66rem; font-weight: 500; opacity: .78; }
-.timeline-featured { display: block; width: max-content; margin-top: .35rem; font-size: .64rem; font-weight: 700; font-style: italic; font-family: var(--font-text), Georgia, serif; }
+.timeline-featured { display: block; width: max-content; margin-top: .35rem; font-size: .64rem; font-weight: 700; font-style: italic; font-family: var(--font-text), 'Comic Sans MS', cursive; }
 
-@media (max-width: 860px) { .hero { grid-template-columns: minmax(0, 1fr); align-content: center; gap: clamp(1.75rem, 6vw, 3rem); }.hero-portrait { max-width: 320px; height: clamp(260px, 38svh, 420px); } }
-@media (max-width: 720px) { .hero { min-height: 83svh; }.intro { display: block; }.intro .muted { margin-top: .4rem; }.project { padding-block: 3rem; }.project-grid { grid-template-columns: 1fr; gap: 1.5rem; }.project-image-wrap:not(.is-gallery), .project-image-wrap:not(.is-gallery) .project-image { min-height: 270px; }.project-copy { max-width: 560px; }.project h2 { max-width: 18ch; }.timeline { padding-top: .7rem; }.timeline-item { flex-basis: 140px; min-height: 4.9rem; } }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; }.project-image { transition: none; }.gallery-track { scroll-behavior: auto; } }
+/* Wide screens: rows slide up into the empty corner the row before leaves, so
+   the pictures interlock. Ordinary rows stop short of the second picture's
+   column, which is what lets it rise beside the pile above. */
+@media (min-width: 1101px) {
+  .story-row:not(.has-aside) { max-width: min(58rem, calc(100% - var(--aside) - 2.5rem)); }
+  .story-row:nth-child(2) { margin-top: -5rem; }
+  .story-row:nth-child(3) { margin-top: -3.5rem; }
+  .story-row:nth-child(4) { margin-top: -2rem; }
+}
+/* No room for three across: the second picture goes under the text. */
+@media (max-width: 1100px) { .story-row.has-aside.starts-with-photo { grid-template-columns: var(--pic) minmax(0, 1fr); row-gap: 1.25rem; }.has-aside > :first-child { grid-row: span 2; }.has-aside > :last-child { --outer: start; margin-top: 0; }.has-aside > :last-child img { max-height: 13rem; }.hero-head { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 860px) { .hero-portrait { max-width: 320px; height: clamp(260px, 38svh, 420px); } }
+@media (max-width: 720px) { .clip-cell .film-play { bottom: .6rem; padding: .6rem .85rem; font-size: .78rem; }.hero { min-height: 83svh; padding-block: 2rem; }.story-row { margin-block: 2.5rem; }.story-row.has-photo, .story-row.has-photo.starts-with-photo, .story-row.has-aside.starts-with-photo { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }.story .story-row:first-child { grid-template-columns: 9.5rem minmax(0, 1fr); gap: 1rem; }.story-row:first-child .story-text { padding-top: 0; }.story-photos { --outer: start; max-width: 24rem; }.is-pile .story-pile img { max-height: 17rem; }.has-aside > :first-child { grid-row: auto; }.intro { display: block; }.intro .muted { margin-top: .4rem; }.project { padding-block: 2rem; }.project-grid { grid-template-columns: 1fr; gap: 1.5rem; }.project-image-wrap:not(.is-gallery), .project-image-wrap:not(.is-gallery) .project-image { min-height: 270px; }.project-copy { max-width: 560px; }.project h2 { max-width: 18ch; }.timeline { padding-top: .7rem; }.timeline-item { flex-basis: 140px; min-height: 4.9rem; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; }.project-image { transition: none; }.gallery-track { scroll-behavior: auto; }.story-pile .is-leaving { animation: none; } }
