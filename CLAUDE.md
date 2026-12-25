@@ -50,6 +50,7 @@ The frame carries no colour of its own: the campaign work is loud, so the page a
 - `components/SoundWords.tsx` — words that play a clip (`public/audio/`).
 - `app/globals.css` — the entire visual system (palette, type, layout).
 - `app/layout.tsx` — font loading and page metadata.
+- `app/icon.png` — the browser tab icon, a square 192px copy of the introduction's ladybug. Next links it and adds the base path itself.
 - `lib/basePath.ts` — `assetUrl()`, the base-path prefix for files in `public/`.
 - `public/images/<project>/` — project imagery.
 
