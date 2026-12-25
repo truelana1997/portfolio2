@@ -201,8 +201,12 @@ export default function Portfolio() {
                   {project.agency && <div><dt>Agency</dt><dd>{project.agency}</dd></div>}
                   {project.client && <div><dt>Client</dt><dd>{project.client}</dd></div>}
                 </dl>
-                <h3 className="about-label">About</h3>
-                <ProjectAbout text={project.summary} />
+                {project.summary && (
+                  <>
+                    <h3 className="about-label">About</h3>
+                    <ProjectAbout text={project.summary} />
+                  </>
+                )}
                 {project.publications && (
                   <ul className="publications">
                     {project.publications.map((publication) => (

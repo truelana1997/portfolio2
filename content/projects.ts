@@ -1,4 +1,4 @@
-export type ProjectContext = 'Creative Agency' | 'University' | 'Freelance' | 'Competition' | 'Personal';
+export type ProjectContext = 'Creative Agency' | 'In-house' | 'University' | 'Freelance' | 'Competition' | 'Personal';
 
 /** `width` and `height` give the photo's shape. `crop`: nothing that matters
     lies near its edges, so it may be trimmed as far as it takes to fill a frame. */
@@ -40,11 +40,12 @@ export type Project = {
       the film's poster, and a click plays it there. */
   videoOpens?: boolean;
   /** A still for the opening film, in place of YouTube's thumbnail: for a film
-      not in 16:9, whose thumbnail carries black bars. Shown whole. */
+      not in 16:9, whose thumbnail carries black bars, or one with a better
+      moment to show. Shown whole. */
   filmPoster?: string;
   /** Further films (YouTube links), each a slide after the photos. */
   films?: string[];
-  /** Shown under About. A blank line starts a new paragraph; a single line
+  /** Shown under About, which is left out while this is empty. A blank line starts a new paragraph; a single line
       break starts a new line within one, as in a list. */
   summary: string;
   contribution: string;
@@ -88,22 +89,6 @@ export const projects: Project[] = [
     frame: '8 / 5',
     summary: 'The goal was to build Shake into a love mark among Gen Z and Millennials. We decided to change how people see drinking: not as a way to escape everyday life, but as something that can complement the moments we enjoy. Whether it’s a rooftop evening, a picnic, or a drink with colleagues after work, it’s about enjoying the moment, not the drinking itself.\n\nTo bring our strategy to life, we gave people a Shake and a disposable camera to capture raw, unfiltered moments. An influencer took to the streets of Tbilisi and distributed 100 cameras, generating content for our social media channels while inviting people to join the campaign. But the real magic happened beyond the initial activation: the community sent us over 1,000 photos.\n\nPeople took over our social media channels to share their summer moments. Every photo reminded us to slow down and enjoy what is happening right now. We didn’t stop there. We selected the 50 best shots and turned them into an exhibition, bringing the community together to celebrate the moments they had captured.',
     contribution: 'Creative leads and strategy: Lana Bachaliashvili, Nino Totladze.'
-  },
-  {
-    id: 'field-notes',
-    title: 'Field Notes — Summer campaign sprint',
-    context: 'Freelance',
-    client: 'Sample client',
-    period: 'August 2026 · sample',
-    periodIsEstimated: true,
-    duration: '1 month',
-    star: false,
-    photos: [
-      { src: '/images/hi-app/hiapp.jpg', alt: 'Colourful campaign visual used as a placeholder', width: 1540, height: 1080 }
-    ],
-    summary: 'Sample placeholder: a rapid campaign sprint for an independent hospitality brand, defining its launch story and social content direction.',
-    contribution: 'Freelance project direction, client workshops, campaign narrative, and a concise launch toolkit.',
-    outcome: 'Replace this entry with the confirmed project name, client, media, and outcomes.'
   },
   {
     id: 'un-women',
@@ -299,6 +284,137 @@ export const projects: Project[] = [
       'The highlight of the project was the post-production process. It was the most challenging stage, bringing together animation, illustration, and music to create a cool visual world for the campaign.',
     contribution: 'Contributed to a creative world spanning original music, illustration, video, and out-of-home assets.',
     outcome: 'Master video, four key visuals, and a social-media plan.'
+  },
+  // extra.ge, in-house. Sruti came after the televisions (its year is a guess);
+  // the last one's year is read off the screenshots.
+  {
+    id: 'extra-ge-billboards',
+    title: 'Billboards — extra.ge',
+    context: 'In-house',
+    period: 'September 2021 – January 2022',
+    periodIsEstimated: false,
+    duration: 'In-house marketing team',
+    star: false,
+    photos: [
+      { src: '/images/extra-ge/billboard-svaneti.jpg', alt: 'extra.ge billboard in a regional language among the autumn mountains of Svaneti', width: 710, height: 530 },
+      [
+        { src: '/images/extra-ge/billboard-ushguli.jpg', alt: 'Facebook post joking that it needs a translation of an extra.ge billboard in a regional language, in a mountain village', width: 826, height: 904 },
+        { src: '/images/extra-ge/billboard-megrelian.jpg', alt: 'A Megrelian-language page shares an extra.ge billboard written in Megrelian', width: 563, height: 910 }
+      ],
+      [
+        { src: '/images/extra-ge/billboard-left-bank.jpg', alt: 'Instagram story of the extra.ge billboard “This is the left bank” over a riverside road, thanking the brand for the reminder', width: 443, height: 788 },
+        { src: '/images/extra-ge/billboard-night.jpg', alt: 'Facebook post of a lit extra.ge billboard at night, asking why the brand is teasing people', width: 431, height: 910 }
+      ]
+    ],
+    frame: '16 / 9',
+    video: 'https://www.youtube.com/watch?v=wbVtzycuFeA',
+    videoOpens: true,
+    filmPoster: '/images/extra-ge/billboard-film-poster.jpg',
+    summary: 
+      'Today extra.ge is one of Georgia’s big online marketplaces. Back then it was a startup with a small marketing budget, so our in-house team made everything itself. The goal was awareness across the whole country, not only in the capital, with billboards odd enough that people would share them for us.\n\n' +
+      'Georgians have a running joke: “Happy New Year, before the lines get overloaded.” So we wished everyone a happy New Year five months early, with no explanation. People took photos, made memes and asked if everything was all right.\n\n' +
+      'On New Year’s Eve, the CEO and the team went out and crossed the words “in advance” (წინასწარ) off the billboard themselves. That blew up as well.\n\n' +
+      'Each place got its own message. In Zugdidi, where people speak Megrelian, the billboards spoke Megrelian too.\n\n' +
+      'The billboards turned into user-generated content, and traffic was five times higher.',
+    contribution: 'Member of the in-house marketing team.'
+  },
+  {
+    id: 'extra-ge-televisions',
+    title: 'Televisions — extra.ge',
+    context: 'In-house',
+    period: 'March 2022',
+    periodIsEstimated: false,
+    duration: 'In-house marketing team',
+    star: false,
+    photos: [
+      [
+        { src: '/images/extra-ge/tv-meme.jpg', alt: 'extra.ge meme from the 2022 Oscars slap: the man being hit is labelled “TV”, the one hitting “extra.ge customer”', width: 461, height: 576 },
+        { src: '/images/extra-ge/tv-sms.jpg', alt: 'Two playful text messages from extra.ge about having to sell a lot of televisions by the end of March', width: 329, height: 584 }
+      ],
+      { src: '/images/extra-ge/tv-rename.jpg', alt: 'extra.ge Facebook post “changing its name” to “Televisions-Televisions”, with a customer joining in', width: 535, height: 489 },
+      { src: '/images/extra-ge/tv-cases.jpg', alt: 'extra.ge Facebook post made only of the word “television” in every Georgian noun case — 29,983 people reached', width: 1017, height: 405 },
+      { src: '/images/extra-ge/tv-meme-post.jpg', alt: 'extra.ge Facebook post asking when people get paid, with the Oscars meme in the comments — 43,622 people reached', width: 1016, height: 922 },
+      { src: '/images/extra-ge/post-sms.jpg', alt: 'extra.ge Facebook post, “Did you get our latest SMS?”, with a customer joking back', width: 648, height: 571 },
+      { src: '/images/extra-ge/post-question.jpg', alt: 'extra.ge Facebook post asking followers a question — 37,662 people reached, 154 comments', width: 737, height: 492 }
+    ],
+    frame: '4 / 3',
+    summary: 
+      'extra.ge sold products from more than 150 merchants, in all kinds of categories. But one month, the marketing team got a very specific task: sell a set number of TVs, without using any ads.\n\n' +
+      'We started with a provocative text message to catch our customers’ attention: our CEO had told us to sell as many TVs as possible. It was true, he really had.\n\n' +
+      'Then we took the joke to Facebook. We asked people when they get paid. We said our boss would fire us. We changed our brand name to “Televisions-Televisions” for a day. When everyone was talking about the slap at the Oscars, we made it about TVs too. Instead of hiding that we had to sell, we let people in on it.\n\n' +
+      'We sold three times the target our leadership had set, and we won customers’ hearts along the way. Market research showed that extra.ge was a beloved brand, and when people were asked which campaign they remembered, 7 out of 10 named the TV one. It was our biggest step towards becoming a lovemark.',
+    contribution: 'Member of the in-house marketing team.'
+  },
+  {
+    id: 'extra-ge-sruti',
+    title: 'Sruti the vacuum — extra.ge',
+    context: 'In-house',
+    period: '2022 · estimated',
+    periodIsEstimated: true,
+    duration: 'In-house marketing team',
+    star: false,
+    photos: [
+      [
+        { src: '/images/extra-ge/sruti-desk.jpg', alt: 'A robot vacuum cleaner sitting at an office desk on a stack of books — extra.ge’s new colleague, Sruti', width: 950, height: 1187 },
+        { src: '/images/extra-ge/extra-ge-sruti-intro.jpg', alt: 'TikTok — “Meet our new colleague”: Sruti the robot vacuum on an office chair, wearing a headset', width: 576, height: 1024, clip: '/videos/extra-ge-sruti-intro.mp4' }
+      ],
+      { src: '/images/extra-ge/sruti-vacancy.jpg', alt: 'extra.ge Facebook post advertising a marketing assistant job, with requirements only a vacuum cleaner could meet', width: 1392, height: 1188 },
+      [
+        { src: '/images/extra-ge/sruti-post.jpg', alt: 'extra.ge Facebook post introducing Sruti as a new colleague, with a thank-you comment from Sruti', width: 583, height: 865 },
+        { src: '/images/extra-ge/sruti-surname.jpg', alt: 'extra.ge Facebook post announcing that Sruti now has a surname, Maragshia, with the vacuum outside a public building in Tbilisi', width: 1356, height: 1426 }
+      ],
+      { src: '/images/extra-ge/extra-ge-sruti-independence.jpg', alt: 'TikTok — Sruti the robot vacuum travels through Tbilisi with a Georgian flag on Independence Day', width: 576, height: 1024, clip: '/videos/extra-ge-sruti-independence.mp4' },
+      { src: '/images/extra-ge/sruti-profile.jpg', alt: 'Sruti Maragshia’s own Facebook profile — works at Extra.ge, former house cleaner, motto “Dust is Love”', width: 832, height: 785 },
+      { src: '/images/extra-ge/extra-ge-office.jpg', alt: 'TikTok — “8 pm and you think you’re alone in the office…”, until Sruti the robot vacuum rolls through the empty extra.ge office', width: 576, height: 1024, clip: '/videos/extra-ge-office.mp4' }
+    ],
+    frame: '4 / 3',
+    summary: 
+      'We didn’t stop at the TVs. The next challenge was to sell robot vacuum cleaners.\n\n' +
+      'So we decided to hire a robot. We posted a vacancy on our social media and even put its requirements up on different hiring platforms. To make it more fun, we gave the robot its own profiles on social media, and people got interested in its life.\n\n' +
+      'Its name was Sruti. Our TikTok videos with Sruti went viral, and we took Sruti everywhere we went. In the end, we even asked people what Sruti’s surname should be. They chose Maragshia: in Georgian, “maragshia” means “it’s in stock”, and with its -ia ending it sounds like a real Georgian surname.\n\n' +
+      'The campaign was fully organic. The comment section was active 24/7, and sales went up.',
+    contribution: 'Member of the in-house marketing team.'
+  },
+  {
+    id: 'extra-ge-social',
+    title: 'Social & seasonal — extra.ge',
+    context: 'In-house',
+    period: '2021–2022 · estimated',
+    periodIsEstimated: true,
+    duration: 'In-house marketing team',
+    star: false,
+    photos: [
+      { src: '/images/extra-ge/halloween.jpg', alt: 'extra.ge and Mastercard Halloween artwork — “Buy everything for Halloween”, with pumpkins and cobwebs', width: 646, height: 646 },
+      { src: '/images/extra-ge/gifts.jpg', alt: 'extra.ge artwork — “Already 23 gifts, find many more”, with a detective following footprints to a present', width: 688, height: 688 },
+      [
+        { src: '/images/extra-ge/santa-site.jpg', alt: '“Give Santa a rest” — the extra.ge and Mastercard Christmas gift page', width: 862, height: 928 },
+        { src: '/images/extra-ge/filter-santa.jpg', alt: 'Instagram story using extra.ge’s Christmas filter, which picks a gift above the person’s head', width: 391, height: 684 }
+      ],
+      [
+        { src: '/images/extra-ge/filter-santa-post.jpg', alt: 'extra.ge video post, “What is Santa giving you?”, showing the gift filter', width: 496, height: 558 },
+        { src: '/images/extra-ge/filter-easter.jpg', alt: 'Two women laughing in a selfie with extra.ge’s Easter filter — an Easter cake and rainbow stars', width: 465, height: 738 }
+      ],
+      [
+        { src: '/images/extra-ge/octopus.jpg', alt: 'extra.ge Facebook post, September 2022 — reversible octopus plush toys, smiling on one side and grumpy on the other, at 45% off', width: 1092, height: 1282 },
+        { src: '/images/extra-ge/fridge.jpg', alt: 'extra.ge Facebook post, October 2022 — “Buy a fridge from your favourite store”, an open fridge full of food above the stores’ logos', width: 1094, height: 1320 }
+      ],
+      [
+        { src: '/images/extra-ge/dyson.jpg', alt: 'extra.ge Facebook post, December 2022 — the Dyson Airwrap Special Edition, with only a few left', width: 1080, height: 1280 },
+        { src: '/images/extra-ge/bog-gift.jpg', alt: 'extra.ge and Bank of Georgia post, December 2022 — every 100th purchase in instalments is a gift, with a smartwatch and an instant camera', width: 1076, height: 1342 }
+      ],
+      { src: '/images/extra-ge/bog-installments.jpg', alt: 'extra.ge and Bank of Georgia carousel ad, December 2022 — pay in parts over 6 months at 0%, with an armchair', width: 1086, height: 780 },
+      { src: '/images/extra-ge/extra-ge-valentine.jpg', alt: 'TikTok — a woman at her desk tries extra.ge’s Valentine’s Day fortune filter', width: 576, height: 1024, clip: '/videos/extra-ge-valentine.mp4' },
+      { src: '/images/extra-ge/tiktok.jpg', alt: 'Five videos from extra.ge’s TikTok, filmed around the office', width: 1517, height: 498 },
+      { src: '/images/extra-ge/group.jpg', alt: 'extra.ge’s Facebook group, with 10.5K members', width: 1250, height: 677 }
+    ],
+    frame: '19 / 10',
+    summary: 
+      'Beyond the big campaigns, there was the everyday work, and a lot of it: a landing page for every campaign, filters, merch, and all of our social media, from Facebook and Instagram to TikTok and LinkedIn.\n\n' +
+      'My very first task at the company was to build a community. Facebook is still very active in Georgia, so I started a Facebook group. I shared news, games and sales there, but most importantly, it gave our customers a place to share feedback and talk to each other about our products.\n\n' +
+      'My second milestone was growing our Instagram from 150 followers to 10,000. That number really mattered: only then could we add links, and Instagram became a source of organic traffic to our website.\n\n' +
+      'I still remember the first video I posted on TikTok. It’s fun to look back on these moments, because from there our goals only grew bigger, from boosting the app to raising awareness.\n\n' +
+      'The team grew with them, from 2 people in marketing to 9. Working with that team was a dream, and the freedom we had was mesmerizing.',
+    contribution: 'Member of the in-house marketing team.'
   }
 ];
 
