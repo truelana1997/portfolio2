@@ -13,6 +13,9 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--font-text), 'Comic Sans MS', cursive; font-size: 1.0625rem; line-height: 1.62; font-variation-settings: 'INFM' 60, 'BNCE' 8; }
+/* Lana's ladybug as the pointer, its hotspot on the tip of the left antenna.
+   Links and buttons keep the usual hand, so it stays clear what can be clicked. */
+html { cursor: url('./ladybug-cursor.png') 1 14, auto; cursor: image-set(url('./ladybug-cursor.png') 1x, url('./ladybug-cursor@2x.png') 2x) 1 14, auto; }
 button, a { font: inherit; }
 a { color: inherit; }
 
