@@ -226,7 +226,7 @@ export default function Portfolio() {
       <section id={`project-${LIONS_ID}`} className="lions" tabIndex={-1} aria-labelledby="lions-title">
         <p className="eyebrow">Competitions</p>
         <h2 id="lions-title">Cannes Young Lions</h2>
-        <p className="lions-lead">Gold at the national round in Georgia, then bronze in Cannes — both in PR.</p>
+        <p className="lions-story">While working in a creative agency (my dream one), I met Nino Totladze (my partner in crime), and that was the beginning of the chapter called “Cannes Young Lions”. It was a perfect match. What we did, we did with passion. We won a gold medal in Georgia, and brought a medal for the country from Cannes after a long time. I ❤️ Nino.</p>
         <div className="lions-entries">
           {youngLions.map((entry) => (
             <article key={entry.id} id={`lion-${entry.id}`} className="lion">

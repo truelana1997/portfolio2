@@ -434,7 +434,7 @@ export const youngLions: Project[] = [
     photos: [
       { src: '/images/cannes/cannes-gold.jpg', alt: 'Gold entry board — “Sports that are not for girls”, built around judo world medallist Eter Liparteliani', width: 1400, height: 990 }
     ],
-    summary: 'A PR strategy against gender stereotyping in sport, built on a provocation the facts contradict. Georgian female champions carry the line “sports that are not for girls”, with QR codes on out-of-home media leading to the records that disprove it.',
+    summary: 'We, Gen Z, are rebellious. Tell us something is not for us, and we protest. So we wanted to cover the streets with a sentence that makes you angry: “Sports that are not for girls”. Scan the QR code, and Georgia’s female champions prove it wrong.',
     contribution: 'PR strategy and concept, including the out-of-home and social amplification plan around the Paris Olympics.',
     outcome: 'Gold in PR, Young Lions Georgia — and the national qualification that led to Cannes.',
     publications: [
@@ -454,7 +454,7 @@ export const youngLions: Project[] = [
     photos: [
       { src: '/images/cannes/cannes-bronze.jpg', alt: 'One Plate Society entry board — orange billboard with a single shared plate, membership letter, and branded meal packaging', width: 1400, height: 992 }
     ],
-    summary: 'A PR idea for JOOD Kitchen, the Moroccan charity kitchen behind the brief: make corporate social responsibility prestigious. One Plate Society borrows Morocco’s tradition of eating from one shared plate and turns membership into a mark of standing — authorised by the king, earned by supporting those in need.',
+    summary: 'In Morocco, people share a meal from one plate, each eating from their own portion. We wanted to make that plate as big as possible, big enough for a Guinness World Record, and invite companies to take their portion of responsibility. Those who help end poverty join a society, with members authorised by the King.',
     contribution: 'PR strategy and concept, developed to the competition brief under time pressure.',
     outcome: 'Bronze in PR, Cannes Young Lions.',
     publications: [

@@ -95,7 +95,7 @@ h1, h2, .project-meta, .project-facts, .about-label, .star-mark, .eyebrow, .hero
 .lions { scroll-margin-top: 0; padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.5rem, 5vw, 5rem); padding-bottom: calc(var(--rail-clearance) + clamp(1.5rem, 3vw, 2.5rem)); color: var(--paper); background: var(--deep); }
 .lions .eyebrow, .lions .project-facts dt { color: #8b958c; }
 .lions h2 { margin: .6rem 0 0; font-size: clamp(2.4rem, 5.4vw, 4.8rem); font-weight: 800; line-height: .94; letter-spacing: -.022em; }
-.lions-lead { max-width: 46ch; margin: 1rem 0 0; color: rgba(223, 225, 220, .82); font-size: 1.1rem; }
+.lions-story { max-width: 62ch; margin: 1rem 0 0; font-size: 1.1rem; line-height: 1.6; }
 .lions-entries { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 4rem); margin-top: clamp(2rem, 4vw, 3rem); }
 .lion-image { display: block; width: 100%; height: auto; }
 .lion-award { display: inline-block; margin: 1.25rem 0 0; padding: .35rem .65rem; color: var(--deep); background: var(--paper); font-family: var(--font-display), 'Helvetica Neue', Arial, sans-serif; font-variation-settings: 'wdth' 116; font-size: .78rem; font-weight: 700; }
