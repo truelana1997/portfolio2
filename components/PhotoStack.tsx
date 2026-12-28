@@ -46,7 +46,7 @@ export default function PhotoStack({ photos, side }: Props) {
       {isPile && (
         <>
           <button type="button" className="story-next" onClick={next} aria-label="Next photo">
-            <svg viewBox="0 0 64 32" aria-hidden><path d="M4 19c9-8 17 5 27-2 8-5 15-3 27-1M47 6c3 5 7 8 12 10-5 2-9 5-13 11" /></svg>
+            <svg viewBox="0 0 24 24" aria-hidden><path d="M4 12h16M13 5l7 7-7 7" /></svg>
           </button>
           <p className="visually-hidden" role="status">{leaving !== null && `Photo ${top + 1} of ${count}`}</p>
         </>

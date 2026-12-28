@@ -20,6 +20,13 @@ const frameRatio = (frame: string) => {
   return w / h;
 };
 
+/** The distance from one slide to the next. Not the track's own width: on touch
+    screens slides are narrower, so that the next one shows at the edge. */
+const slideStep = (track: HTMLElement) => {
+  const [first, second] = track.children;
+  return second.getBoundingClientRect().left - first.getBoundingClientRect().left;
+};
+
 /** The id in a YouTube link, or null for any other link. */
 const youTubeId = (url: string) => url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{11})/)?.[1] ?? null;
 
@@ -41,7 +48,8 @@ export default function ProjectMedia({ project }: { project: Project }) {
   const [playing, setPlaying] = useState<string | null>(null);
   const frame = project.frame ?? '4 / 3';
   // The gallery loops: a copy of the last photo sits before the first, and a
-  // copy of the first after the last. Coming to rest on a copy moves the track,
+  // copy of the first after the last (then one of the second, which shows at the
+  // edge beside it on touch screens). Coming to rest on a copy moves the track,
   // unseen, to the real photo. The copies wait for hydration, because until the
   // track can be moved past the leading one it would show the wrong photo.
   const loops = useHydrated() && isGallery;
@@ -56,7 +64,7 @@ export default function ProjectMedia({ project }: { project: Project }) {
 
   useLayoutEffect(() => {
     const track = trackRef.current;
-    if (loops && track) track.scrollTo({ left: track.clientWidth, behavior: 'instant' });
+    if (loops && track) track.scrollTo({ left: slideStep(track), behavior: 'instant' });
   }, [loops]);
 
   useEffect(() => () => window.clearTimeout(settleTimer.current), []);
@@ -66,15 +74,16 @@ export default function ProjectMedia({ project }: { project: Project }) {
     const shift = targetRef.current > count ? -count : targetRef.current < 1 ? count : 0;
     if (shift === 0) return;
     targetRef.current += shift;
-    track.scrollTo({ left: track.scrollLeft + shift * track.clientWidth, behavior: 'instant' });
+    track.scrollTo({ left: track.scrollLeft + shift * slideStep(track), behavior: 'instant' });
   }
 
   function settle() {
     const track = trackRef.current;
     if (!track) return;
-    const slide = Math.round(track.scrollLeft / track.clientWidth);
+    const width = slideStep(track);
+    const slide = Math.round(track.scrollLeft / width);
     // A finger holding the track part-way: more scrolling will follow.
-    if (Math.abs(track.scrollLeft - slide * track.clientWidth) > RESTING_PX) return;
+    if (Math.abs(track.scrollLeft - slide * width) > RESTING_PX) return;
     targetRef.current = slide;
     leaveCopy(track);
   }
@@ -82,7 +91,7 @@ export default function ProjectMedia({ project }: { project: Project }) {
   function onScroll() {
     const track = trackRef.current;
     if (!track || !loops) return;
-    const slide = Math.round(track.scrollLeft / track.clientWidth);
+    const slide = Math.round(track.scrollLeft / slideStep(track));
     const shown = (slide - 1 + count) % count;
     setIndex(shown);
     if (filmOf(slides[shown]) !== playing) setPlaying(null);
@@ -96,7 +105,7 @@ export default function ProjectMedia({ project }: { project: Project }) {
     leaveCopy(track);
     targetRef.current += direction;
     // Smoothness comes from CSS, which also honours reduced motion.
-    track.scrollTo({ left: targetRef.current * track.clientWidth });
+    track.scrollTo({ left: targetRef.current * slideStep(track) });
   }
 
   // The film a slide holds, by YouTube id or clip path, if any.
@@ -187,13 +196,14 @@ export default function ProjectMedia({ project }: { project: Project }) {
 
   return (
     <div className="project-media">
-      <div className={`project-image-wrap ${isGallery ? 'is-gallery' : ''} ${playing ? 'is-playing' : ''}`} style={isGallery ? { aspectRatio: frame } : undefined}>
+      <div className={`project-image-wrap ${isGallery ? 'is-gallery' : ''} ${playing ? 'is-playing' : ''}`} style={isGallery ? ({ '--frame': frame } as CSSProperties) : undefined}>
         {isGallery ? (
           <>
             <div className="gallery-track" ref={trackRef} onScroll={onScroll} tabIndex={0} role="group" aria-label={`${project.title} — photos`}>
               {loops && copyOf(slides[count - 1])}
               {images}
               {loops && copyOf(slides[0])}
+              {loops && copyOf(slides[1])}
             </div>
             <button type="button" className="gallery-arrow is-previous" onClick={() => step(-1)} aria-label="Previous photo">
               <svg viewBox="0 0 24 24" aria-hidden><path d="M20 12H4M11 5l-7 7 7 7" /></svg>
@@ -207,7 +217,7 @@ export default function ProjectMedia({ project }: { project: Project }) {
       </div>
       {(isGallery || project.video) && (
         <div className="media-footer">
-          {isGallery && <p className="gallery-count">{index + 1} / {count}</p>}
+          {isGallery && <p className="gallery-count">{index + 1} / {count}{index === 0 && <span className="swipe-hint" aria-hidden>Swipe →</span>}</p>}
           {project.video && !openingFilm && (
             <a className="video-button" href={project.video} target="_blank" rel="noopener noreferrer" aria-label={`Watch video — ${project.title} (opens in a new tab)`}>Watch video</a>
           )}

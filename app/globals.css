@@ -69,10 +69,11 @@ h1, h2, .project-meta, .project-facts, .about-label, .star-mark, .eyebrow, .hero
   50% { z-index: var(--above); translate: 62% 0; rotate: calc(var(--tilt) + 7deg); }
   50.1% { z-index: var(--layer); }
 }
-.story-next { display: grid; width: 5.5rem; height: 2.75rem; margin: .5rem auto 0; padding: 0; place-items: center; border: 0; color: var(--paper); background: none; cursor: pointer; }
-.story-next svg { width: 4rem; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; transition: translate .2s ease; }
-.story-next:hover svg { translate: .4rem 0; }
-.story-next:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
+/* The galleries' arrow, inverted for the dark page. */
+.story-next { display: grid; width: 2.75rem; height: 2.75rem; margin: 1.1rem auto 0; padding: 0; place-items: center; border: 0; color: var(--deep); background: var(--paper); cursor: pointer; transition: background .2s ease, color .2s ease; }
+.story-next svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 2; }
+.story-next:hover { color: var(--paper); background: var(--deep); }
+.story-next:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
 /* Words that play a sound: underlined, with a note so it comes as no surprise,
    and inverted for as long as they play. */
 .sound-words { padding: 0 .2em; margin-inline: -.2em; border: 0; color: var(--paper); background: none; white-space: nowrap; text-decoration: underline dotted; text-decoration-thickness: 1.5px; text-underline-offset: .25em; cursor: pointer; transition: background .2s ease, color .2s ease; }
@@ -89,13 +90,10 @@ h1, h2, .project-meta, .project-facts, .about-label, .star-mark, .eyebrow, .hero
 .hero-contact a { width: max-content; max-width: 100%; padding-bottom: .2rem; border-bottom: 1px solid rgba(223,225,220,.4); color: var(--paper); text-decoration: none; overflow-wrap: anywhere; transition: border-color .2s ease; }
 .hero-contact a:hover { border-bottom-color: var(--paper); }
 
-.intro { padding: 1.25rem clamp(1.5rem, 5vw, 5rem); border-bottom: 1px solid var(--line); font-size: .98rem; }
-.intro p { margin: 0; }
-
 .projects { padding-bottom: clamp(1rem, 2vw, 2rem); }
 /* The Young Lions box: competitions, set apart on the dark of the hero. Its
    colours are the page's own, inverted; the medal is a paper label. */
-.lions { scroll-margin-top: 0; padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.5rem, 5vw, 5rem); padding-bottom: calc(var(--rail-clearance) + clamp(1.5rem, 3vw, 2.5rem)); color: var(--paper); background: var(--deep); }
+.lions { scroll-margin-top: 0; padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.5rem, 5vw, 5rem); color: var(--paper); background: var(--deep); }
 .lions .eyebrow, .lions .project-facts dt { color: #8b958c; }
 .lions h2 { margin: .6rem 0 0; font-size: clamp(2.4rem, 5.4vw, 4.8rem); font-weight: 800; line-height: .94; letter-spacing: -.022em; }
 .lions-story { max-width: 62ch; margin: 1rem 0 0; font-size: 1.1rem; line-height: 1.6; }
@@ -127,7 +125,7 @@ h1, h2, .project-meta, .project-facts, .about-label, .star-mark, .eyebrow, .hero
 /* Several photos share one fixed frame. They mix squares, posters and wide film
    stills, and most carry lettering out to the edge, so they are fitted whole
    rather than cropped. */
-.project-image-wrap.is-gallery { aspect-ratio: 4 / 3; min-height: 0; }
+.project-image-wrap.is-gallery { --peek: 2.75rem; aspect-ratio: var(--frame); min-height: 0; }
 .gallery-track { display: flex; height: 100%; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
 .gallery-track::-webkit-scrollbar { display: none; }
 .gallery-track:focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; }
@@ -154,6 +152,7 @@ h1, h2, .project-meta, .project-facts, .about-label, .star-mark, .eyebrow, .hero
 .gallery-arrow:hover { color: var(--ink); background: var(--paper); }
 .gallery-arrow:focus-visible { outline: 2px solid var(--paper); outline-offset: -5px; }
 .media-footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: .9rem; }
+.swipe-hint { display: none; margin-left: .9rem; }
 .gallery-count { margin: 0; color: var(--muted); font-size: .78rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 .video-button { margin-left: auto; padding: .7rem 1.1rem; border: 1px solid var(--ink); color: var(--paper); background: var(--ink); font-size: .82rem; font-weight: 600; text-decoration: none; transition: background .2s ease, color .2s ease; }
 .video-button:hover { color: var(--ink); background: transparent; }
@@ -168,7 +167,14 @@ h1, h2, .project-meta, .project-facts, .about-label, .star-mark, .eyebrow, .hero
 .film-play:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
 /* Touch screens swipe; the arrows would only cover the photo. A playing film
    takes the swipe for itself, so then the arrows come back. */
-@media (hover: none) and (pointer: coarse) { .gallery-arrow { display: none; } .is-playing .gallery-arrow { display: grid; } }
+@media (hover: none) and (pointer: coarse) { .gallery-arrow { display: none; } .is-playing .gallery-arrow { display: grid; }
+  /* Slides stop short of the edge, so a strip of the next one shows that there
+     is more to swipe to. The current slide keeps the frame's shape. */
+  .project-image-wrap.is-gallery { container-type: inline-size; aspect-ratio: auto; background: none; }
+  .gallery-track { gap: .5rem; height: calc((100cqi - var(--peek)) / (var(--frame))); }
+  .gallery-slide { flex-basis: calc(100% - var(--peek)); }
+  .swipe-hint { display: inline; }
+}
 .project h2 { max-width: 18ch; margin: 0; font-size: clamp(1.95rem, 3.7vw, 3.7rem); font-weight: 700; line-height: 1; letter-spacing: -.021em; }
 .project-facts { display: flex; flex-wrap: wrap; gap: .9rem 2.25rem; margin: 1.25rem 0 0; }
 .project-facts dd { margin: .2rem 0 0; font-size: .92rem; font-weight: 600; }
@@ -200,11 +206,13 @@ h1, h2, .project-meta, .project-facts, .about-label, .star-mark, .eyebrow, .hero
 .publications a { padding-bottom: .15rem; border-bottom: 2px solid var(--ink); text-decoration: none; transition: background .2s ease, color .2s ease; }
 .publications a:hover { color: var(--paper); background: var(--ink); }
 
-.closing { min-height: 55svh; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: clamp(2rem, 6vw, 6rem); padding-bottom: max(clamp(2rem, 6vw, 6rem), var(--rail-clearance)); color: var(--paper); background: var(--deep); }
-.closing .eyebrow { color: #8b958c; }
-.closing h2 { max-width: 16ch; margin: .9rem 0 2rem; font-size: clamp(2.5rem, 6vw, 5.2rem); font-weight: 800; line-height: .94; letter-spacing: -.022em; }
-.closing a { padding-bottom: .25rem; border-bottom: 1px solid rgba(223,225,220,.4); color: var(--paper); font-size: clamp(1rem, 1.8vw, 1.35rem); text-decoration: none; transition: border-color .2s ease; }
-.closing a:hover { border-bottom-color: var(--paper); }
+/* The end of the page: contact links on paper, clear of the rail. */
+.closing { padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.5rem, 5vw, 5rem); padding-bottom: calc(var(--rail-clearance) + clamp(1.5rem, 3vw, 2.5rem)); }
+.closing h2 { margin: 0; font-size: clamp(2.4rem, 5.4vw, 4.8rem); font-weight: 800; line-height: .94; letter-spacing: -.022em; }
+.closing-contact { display: flex; flex-direction: column; align-items: flex-start; gap: .75rem; margin: 1.75rem 0 0; padding: 0; list-style: none; }
+.closing a { padding-bottom: .15rem; border-bottom: 2px solid var(--ink); font-size: clamp(1rem, 1.8vw, 1.35rem); font-weight: 600; text-decoration: none; overflow-wrap: anywhere; transition: background .2s ease, color .2s ease; }
+.closing a:hover { color: var(--paper); background: var(--ink); }
+.closing p { margin: 1.75rem 0 0; font-size: 1.1rem; }
 
 .timeline { position: fixed; inset: auto 0 0; z-index: 5; padding: .8rem max(1rem, env(safe-area-inset-right)) calc(.8rem + env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left)); border-top: 1px solid rgba(25,27,25,.2); background: rgba(223,225,220,.95); backdrop-filter: blur(14px); color: var(--ink); overflow-x: auto; visibility: hidden; transform: translateY(100%); transition: transform .3s ease, visibility 0s .3s; }
 /* Off the screen (and out of the tab order) until the introduction is passed. */
@@ -239,4 +247,6 @@ h1, h2, .project-meta, .project-facts, .about-label, .star-mark, .eyebrow, .hero
 @media (max-width: 1100px) { .story-row.has-aside.starts-with-photo { grid-template-columns: var(--pic) minmax(0, 1fr); row-gap: 1.25rem; }.has-aside > :first-child { grid-row: span 2; }.has-aside > :last-child { --outer: start; margin-top: 0; }.has-aside > :last-child img { max-height: 13rem; }.hero-head { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 860px) { .hero-portrait { max-width: 320px; height: clamp(260px, 38svh, 420px); } }
 @media (max-width: 720px) { .clip-cell .film-play { bottom: .6rem; padding: .6rem .85rem; font-size: .78rem; }.hero { min-height: 83svh; padding-block: 2rem; }.story-row { margin-block: 2.5rem; }.story-row.has-photo, .story-row.has-photo.starts-with-photo, .story-row.has-aside.starts-with-photo { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }.story .story-row:first-child { grid-template-columns: 9.5rem minmax(0, 1fr); gap: 1rem; }.story-row:first-child .story-text { padding-top: 0; }.story-photos { --outer: start; max-width: 24rem; }.is-pile .story-pile img { max-height: 17rem; }.has-aside > :first-child { grid-row: auto; }.project { padding-block: 2rem; }.project-grid { grid-template-columns: 1fr; gap: 1.5rem; }.project-image-wrap:not(.is-gallery), .project-image-wrap:not(.is-gallery) .project-image { min-height: 270px; }.project-copy { max-width: 560px; }.project h2 { max-width: 18ch; }.timeline { padding-top: .7rem; }.timeline-item { flex-basis: 140px; min-height: 4.9rem; } }
+/* On phones the gallery runs on to the edge of the screen. */
+@media (max-width: 720px) and (hover: none) and (pointer: coarse) { .project-image-wrap.is-gallery { margin-right: calc(-1 * clamp(1.5rem, 5vw, 5rem)); } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; }.timeline, .timeline.is-shown { transition: none; }.project-image { transition: none; }.gallery-track { scroll-behavior: auto; }.story-pile .is-leaving { animation: none; } }

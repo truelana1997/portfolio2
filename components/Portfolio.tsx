@@ -13,6 +13,14 @@ import { assetUrl } from '@/lib/basePath';
 const EMAIL = 'lanabachaliashvili@gmail.com';
 const LINKEDIN = 'linkedin.com/in/lana-bachaliashvili-825432110';
 
+// Shown at the top of the page and again at its end.
+const contactLinks = (
+  <>
+    <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+    <li><a href={`https://${LINKEDIN}`} target="_blank" rel="noopener noreferrer">{LINKEDIN}</a></li>
+  </>
+);
+
 // How close to a requested position counts as arrived (scrollY is fractional).
 const ARRIVED_PX = 2;
 // Deadband around the point where one project hands over to the next. Trackpad
@@ -227,8 +235,7 @@ export default function Portfolio() {
             <h1>Lana<br />Bachaliashvili</h1>
           </div>
           <ul className="hero-contact">
-            <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
-            <li><a href={`https://${LINKEDIN}`} target="_blank" rel="noopener noreferrer">{LINKEDIN}</a></li>
+            {contactLinks}
           </ul>
         </div>
         <div className="story">
@@ -252,10 +259,6 @@ export default function Portfolio() {
           <p>Here you can find my projects</p>
         </div>
       </header>
-
-      <section className="intro" aria-label="How to read this portfolio">
-        <p>Newest work first, back to where it started.</p>
-      </section>
 
       <div className="projects">
         {brands.map((group) =>
@@ -306,6 +309,12 @@ export default function Portfolio() {
           ))}
         </div>
       </section>
+
+      <footer className="closing" aria-labelledby="contact-title">
+        <h2 id="contact-title">Get in touch</h2>
+        <ul className="closing-contact">{contactLinks}</ul>
+        <p>P.S. I don’t require visa sponsorship :D</p>
+      </footer>
 
       <nav className={`timeline ${railShown ? 'is-shown' : ''}`} aria-label="Project timeline" ref={timelineRef}>
         <div className="timeline-track">
