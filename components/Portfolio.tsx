@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Awards from '@/components/Awards';
 import PhotoStack from '@/components/PhotoStack';
 import ProjectAbout from '@/components/ProjectAbout';
 import ProjectMedia from '@/components/ProjectMedia';
@@ -199,7 +200,7 @@ export default function Portfolio() {
                 <dl className="project-facts">
                   <div><dt>Year</dt><dd>{project.period.replace(' · estimated', '')}{project.periodIsEstimated && <sup>~</sup>}</dd></div>
                   {project.agency && <div><dt>Agency</dt><dd>{project.agency}</dd></div>}
-                  {project.client && <div><dt>Client</dt><dd>{project.client}</dd></div>}
+                  {project.client && <div><dt>{project.context === 'In-house' ? 'Company' : 'Client'}</dt><dd>{project.client}{project.clientType && <span className="client-type">{project.clientType}</span>}</dd></div>}
                 </dl>
                 {project.summary && (
                   <>
@@ -234,11 +235,11 @@ export default function Portfolio() {
               {entry.photos?.flat().slice(0, 1).map((photo) => (
                 <img key={photo.src} className="lion-image" src={assetUrl(photo.src)} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" />
               ))}
-              {entry.award && <p className="lion-award">{entry.award}</p>}
+              {entry.awards && <Awards awards={entry.awards} />}
               <h3>{entry.title}</h3>
               <dl className="project-facts">
                 <div><dt>Date</dt><dd>{entry.period}</dd></div>
-                {entry.client && <div><dt>Client</dt><dd>{entry.client}</dd></div>}
+                {entry.client && <div><dt>Client</dt><dd>{entry.client}{entry.clientType && <span className="client-type">{entry.clientType}</span>}</dd></div>}
               </dl>
               <ProjectAbout text={entry.summary} />
               {entry.publications && (

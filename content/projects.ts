@@ -13,19 +13,31 @@ export type Photo = {
   clip?: string;
 };
 
+/** A prize or shortlisting, taken only from what the project's own material
+    says. `count` draws that many medals, for several of one kind at one event. */
+export type Award = {
+  level: 'Gold' | 'Silver' | 'Bronze' | 'Shortlist';
+  count?: number;
+  event: string;
+  categories?: string;
+};
+
 export type Project = {
   id: string;
   title: string;
   context: ProjectContext;
-  /** Shown as Agency and Client on the card; left out when not known. */
+  /** Shown as Agency and Client on the card; left out when not known. For
+      in-house work `client` is the company itself, and is called that. */
   agency?: string;
   client?: string;
+  /** What kind of brand the client is, in a word or two: a small label beside its name. */
+  clientType?: string;
   period: string;
   periodIsEstimated: boolean;
   duration: string;
   star: boolean;
-  /** A medal, shown as a label in the Young Lions box. */
-  award?: string;
+  /** Shown as medals under the photos. */
+  awards?: Award[];
   /** The cover first. More than one makes a gallery that scrolls sideways; two
       in brackets share one slide, side by side. Without photos the card holds a
       frame saying photos are to come. */
@@ -63,7 +75,8 @@ export const projects: Project[] = [
     title: 'Collect Your Moments with Shake',
     context: 'Freelance',
     agency: 'Starcom Georgia',
-    client: 'Shake.ge – RTD',
+    client: 'Shake.ge',
+    clientType: 'RTD drink',
     period: '2026',
     periodIsEstimated: false,
     duration: 'Campaign',
@@ -96,10 +109,15 @@ export const projects: Project[] = [
     context: 'Creative Agency',
     agency: 'Leavingstone',
     client: 'UN Women',
+    clientType: 'International organisation',
     period: '2025 · estimated',
     periodIsEstimated: true,
     duration: 'Campaign',
     star: false,
+    awards: [
+      { level: 'Gold', event: 'Anthem Awards 2025' },
+      { level: 'Bronze', count: 3, event: 'Kyiv International Advertising Festival', categories: 'PR Campaigns, Small Budget Campaign, Culture & Local' }
+    ],
     photos: [
       [
         { src: '/images/un-women/cover.jpg', alt: 'UN Women campaign artwork', width: 1080, height: 1080 },
@@ -139,6 +157,7 @@ export const projects: Project[] = [
     context: 'Creative Agency',
     agency: 'Leavingstone',
     client: 'Radio Free Europe/Radio Liberty',
+    clientType: 'Media',
     period: '2025 · estimated',
     periodIsEstimated: true,
     duration: 'Campaign',
@@ -175,6 +194,7 @@ export const projects: Project[] = [
     context: 'Creative Agency',
     agency: 'Leavingstone',
     client: 'Zedazeni',
+    clientType: 'Beer',
     period: 'June 2024',
     periodIsEstimated: false,
     duration: 'Campaign',
@@ -205,6 +225,7 @@ export const projects: Project[] = [
     title: 'GWP — Every Drop is Precious',
     context: 'Creative Agency',
     client: 'Georgian Water and Power',
+    clientType: 'Water utility',
     period: 'May 2024',
     periodIsEstimated: false,
     duration: 'Campaign',
@@ -235,10 +256,12 @@ export const projects: Project[] = [
     context: 'Creative Agency',
     agency: 'Leavingstone',
     client: 'RAVI',
+    clientType: 'Beer',
     period: '2024 · estimated',
     periodIsEstimated: true,
     duration: 'Campaign',
     star: false,
+    awards: [{ level: 'Shortlist', event: 'AD Black Sea' }],
     photos: [
       { src: '/images/ravi/metro.jpg', alt: 'RAVI posters along a metro platform as a train arrives', width: 768, height: 404 },
       { src: '/images/ravi/board.jpg', alt: 'Presentation board with the full set of RAVI posters', width: 1800, height: 1800 },
@@ -260,6 +283,7 @@ export const projects: Project[] = [
     title: 'Hi App',
     context: 'Creative Agency',
     client: 'TBC Bank',
+    clientType: 'Bank',
     period: '2024 · estimated',
     periodIsEstimated: true,
     duration: 'Campaign',
@@ -291,6 +315,8 @@ export const projects: Project[] = [
     id: 'extra-ge-billboards',
     title: 'Billboards — extra.ge',
     context: 'In-house',
+    client: 'extra.ge',
+    clientType: 'Online marketplace',
     period: 'September 2021 – January 2022',
     periodIsEstimated: false,
     duration: 'In-house marketing team',
@@ -322,6 +348,8 @@ export const projects: Project[] = [
     id: 'extra-ge-televisions',
     title: 'Televisions — extra.ge',
     context: 'In-house',
+    client: 'extra.ge',
+    clientType: 'Online marketplace',
     period: 'March 2022',
     periodIsEstimated: false,
     duration: 'In-house marketing team',
@@ -349,6 +377,8 @@ export const projects: Project[] = [
     id: 'extra-ge-sruti',
     title: 'Sruti the vacuum — extra.ge',
     context: 'In-house',
+    client: 'extra.ge',
+    clientType: 'Online marketplace',
     period: '2022 · estimated',
     periodIsEstimated: true,
     duration: 'In-house marketing team',
@@ -379,6 +409,8 @@ export const projects: Project[] = [
     id: 'extra-ge-social',
     title: 'Social & seasonal — extra.ge',
     context: 'In-house',
+    client: 'extra.ge',
+    clientType: 'Online marketplace',
     period: '2021–2022 · estimated',
     periodIsEstimated: true,
     duration: 'In-house marketing team',
@@ -430,7 +462,7 @@ export const youngLions: Project[] = [
     periodIsEstimated: false,
     duration: 'Competition brief',
     star: true,
-    award: 'Gold in PR',
+    awards: [{ level: 'Gold', event: 'Young Lions Georgia', categories: 'PR' }],
     photos: [
       { src: '/images/cannes/cannes-gold.jpg', alt: 'Gold entry board — “Sports that are not for girls”, built around judo world medallist Eter Liparteliani', width: 1400, height: 990 }
     ],
@@ -450,7 +482,7 @@ export const youngLions: Project[] = [
     periodIsEstimated: false,
     duration: 'Competition brief',
     star: true,
-    award: 'Bronze in PR',
+    awards: [{ level: 'Bronze', event: 'Cannes Young Lions', categories: 'PR' }],
     photos: [
       { src: '/images/cannes/cannes-bronze.jpg', alt: 'One Plate Society entry board — orange billboard with a single shared plate, membership letter, and branded meal packaging', width: 1400, height: 992 }
     ],

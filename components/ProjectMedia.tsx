@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import type { CSSProperties } from 'react';
+import Awards from '@/components/Awards';
 import type { Photo, Project } from '@/content/projects';
 import { assetUrl } from '@/lib/basePath';
 
@@ -212,6 +213,7 @@ export default function ProjectMedia({ project }: { project: Project }) {
           )}
         </div>
       )}
+      {project.awards && <Awards awards={project.awards} />}
     </div>
   );
 }

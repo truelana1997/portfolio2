@@ -101,7 +101,6 @@ h1, h2, .project-meta, .project-facts, .about-label, .star-mark, .eyebrow, .hero
 .lions-story { max-width: 62ch; margin: 1rem 0 0; font-size: 1.1rem; line-height: 1.6; }
 .lions-entries { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 4rem); margin-top: clamp(2rem, 4vw, 3rem); }
 .lion-image { display: block; width: 100%; height: auto; }
-.lion-award { display: inline-block; margin: 1.25rem 0 0; padding: .35rem .65rem; color: var(--deep); background: var(--paper); font-family: var(--font-display), 'Helvetica Neue', Arial, sans-serif; font-variation-settings: 'wdth' 116; font-size: .78rem; font-weight: 700; }
 .lion h3 { margin: .8rem 0 0; font-family: var(--font-display), 'Helvetica Neue', Arial, sans-serif; font-variation-settings: 'wdth' 116; font-size: clamp(1.45rem, 2.3vw, 2.1rem); font-weight: 700; line-height: 1.04; letter-spacing: -.015em; }
 .lion .project-facts { margin-top: 1rem; }
 .lions .read-more, .lions .publications a { border-bottom-color: var(--paper); color: var(--paper); }
@@ -167,6 +166,19 @@ h1, h2, .project-meta, .project-facts, .about-label, .star-mark, .eyebrow, .hero
 .project h2 { max-width: 18ch; margin: 0; font-size: clamp(1.95rem, 3.7vw, 3.7rem); font-weight: 700; line-height: 1; letter-spacing: -.021em; }
 .project-facts { display: flex; flex-wrap: wrap; gap: .9rem 2.25rem; margin: 1.25rem 0 0; }
 .project-facts dd { margin: .2rem 0 0; font-size: .92rem; font-weight: 600; }
+/* What kind of brand the client is: outlined, not filled, so it stays quieter
+   than the name it follows. */
+.client-type { display: inline-block; margin-left: .55rem; padding: .1rem .4rem; border: 1px solid currentColor; font-size: .72rem; font-weight: 500; white-space: nowrap; }
+/* Medals under the photos, in the text's own colour. Several of one kind overlap. */
+.awards { display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin: 1.1rem 0 0; padding: 0; list-style: none; font-family: var(--font-display), 'Helvetica Neue', Arial, sans-serif; font-variation-settings: 'wdth' 116; }
+.awards li { display: flex; align-items: flex-start; gap: .7rem; min-width: 0; }
+.awards p { max-width: 17rem; margin: 0; font-size: .82rem; line-height: 1.35; }
+.awards strong, .awards p span { display: block; }
+.awards strong { font-size: .92rem; font-weight: 700; }
+.award-categories { color: var(--muted); }
+.lions .award-categories { color: #8b958c; }
+.award-medals { display: flex; flex: none; gap: .15rem; }
+.award-medals svg { width: 1.8rem; height: auto; fill: currentColor; }
 .about-label { margin: 1.5rem 0 0; }
 .summary + .summary, [hidden] + .summary, .summary ~ div > .summary:first-child { margin-top: .9rem; }
 /* Inverted on hover, like the publication links; never a coloured button. */
