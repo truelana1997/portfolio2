@@ -5,7 +5,7 @@
    boards, purple lettering, red judo mats — so the frame around it is a cool
    grey-green paper, one dark field, and ink. Emphasis is inversion, never a
    tinted chip: the only colour on the page comes from the work itself. */
-:root { --paper: #dfe1dc; --ink: #191b19; --deep: #20231f; --muted: #5f6964; --line: rgba(25, 27, 25, .18); }
+:root { --paper: #dfe1dc; --ink: #191b19; --deep: #20231f; --muted: #5f6964; --line: rgba(25, 27, 25, .18); --medal: #dcb545; }
 /* The rail is fixed over the page, so the end of the document has to leave
    room for it — otherwise the last project's text sits underneath. Covers
    the tallest rail (mobile, 4.9rem items) plus breathing space. */
@@ -89,8 +89,8 @@ h1, h2, .project-meta, .project-facts, .about-label, .star-mark, .eyebrow, .hero
 .hero-contact a { width: max-content; max-width: 100%; padding-bottom: .2rem; border-bottom: 1px solid rgba(223,225,220,.4); color: var(--paper); text-decoration: none; overflow-wrap: anywhere; transition: border-color .2s ease; }
 .hero-contact a:hover { border-bottom-color: var(--paper); }
 
-.intro { display: flex; justify-content: space-between; gap: 2rem; padding: 1.25rem clamp(1.5rem, 5vw, 5rem); border-bottom: 1px solid var(--line); font-size: .98rem; }
-.intro p { margin: 0; } .muted { color: var(--muted); }
+.intro { padding: 1.25rem clamp(1.5rem, 5vw, 5rem); border-bottom: 1px solid var(--line); font-size: .98rem; }
+.intro p { margin: 0; }
 
 .projects { padding-bottom: clamp(1rem, 2vw, 2rem); }
 /* The Young Lions box: competitions, set apart on the dark of the hero. Its
@@ -108,7 +108,13 @@ h1, h2, .project-meta, .project-facts, .about-label, .star-mark, .eyebrow, .hero
 .lions .read-more:focus-visible { outline-color: var(--paper); }
 @media (max-width: 900px) { .lions-entries { grid-template-columns: minmax(0, 1fr); } }
 .project { scroll-margin-top: 3rem; padding: clamp(2rem, 3vw, 2.75rem) clamp(1.5rem, 5vw, 5rem); }
-.project + .project { border-top: 1px solid var(--line); }
+.project + .project, .company { border-top: 1px solid var(--line); }
+/* A company Lana worked inside: named once, large, above its projects. */
+.company { scroll-margin-top: 0; }
+.company-head { padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.5rem, 5vw, 5rem) 0; }
+.company-head .eyebrow { margin: 0; }
+.company-head h2 { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin: .6rem 0 0; font-size: clamp(2.4rem, 5.4vw, 4.8rem); font-weight: 800; line-height: .94; letter-spacing: -.022em; }
+.company-head .client-type { margin: 0; font-size: .82rem; line-height: 1.6; letter-spacing: 0; }
 .project-meta { display: flex; justify-content: space-between; padding-bottom: .75rem; border-bottom: 1px solid var(--line); }
 .project-meta p { margin: 0; }
 .project-grid { display: grid; grid-template-columns: min(38rem, 48%) minmax(0, 1fr); gap: clamp(2rem, 4vw, 4rem); padding-top: 1.25rem; }
@@ -180,7 +186,7 @@ h1, h2, .project-meta, .project-facts, .about-label, .star-mark, .eyebrow, .hero
 .award-medals { display: flex; flex: none; gap: .15rem; }
 .award-medals svg { width: 1.8rem; height: auto; fill: currentColor; }
 .about-label { margin: 1.5rem 0 0; }
-.summary + .summary, [hidden] + .summary, .summary ~ div > .summary:first-child { margin-top: .9rem; }
+.summary + .summary { margin-top: .9rem; }
 /* Inverted on hover, like the publication links; never a coloured button. */
 .read-more { margin-top: 1rem; padding: 0 0 .15rem; border: 0; border-bottom: 2px solid var(--ink); color: var(--ink); background: none; font-family: var(--font-display), 'Helvetica Neue', Arial, sans-serif; font-variation-settings: 'wdth' 116; font-size: .82rem; font-weight: 600; cursor: pointer; transition: background .2s ease, color .2s ease; }
 .read-more:hover { color: var(--paper); background: var(--ink); }
@@ -188,6 +194,8 @@ h1, h2, .project-meta, .project-facts, .about-label, .star-mark, .eyebrow, .hero
 /* A project still waiting for its photos keeps the frame, so the card lines up. */
 .photos-to-come { display: grid; place-items: center; height: 100%; min-height: inherit; margin: 0; color: var(--muted); font-size: .95rem; }
 .summary { margin: .35rem 0 0; max-width: 54ch; white-space: pre-line; font-size: 1.1rem; line-height: 1.62; }
+/* Every project's preview is five lines tall, cut or padded to it. */
+.summary.is-preview { display: -webkit-box; overflow: hidden; min-height: calc(5 * 1.62em); -webkit-box-orient: vertical; -webkit-line-clamp: 5; line-clamp: 5; }
 .publications { display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; margin: 1.9rem 0 0; padding: 0; list-style: none; font-size: .95rem; }
 .publications a { padding-bottom: .15rem; border-bottom: 2px solid var(--ink); text-decoration: none; transition: background .2s ease, color .2s ease; }
 .publications a:hover { color: var(--paper); background: var(--ink); }
@@ -199,18 +207,22 @@ h1, h2, .project-meta, .project-facts, .about-label, .star-mark, .eyebrow, .hero
 .closing a:hover { border-bottom-color: var(--paper); }
 
 .timeline { position: fixed; inset: auto 0 0; z-index: 5; padding: .8rem max(1rem, env(safe-area-inset-right)) calc(.8rem + env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left)); border-top: 1px solid rgba(25,27,25,.2); background: rgba(223,225,220,.95); backdrop-filter: blur(14px); color: var(--ink); overflow-x: auto; }
-/* Items grow to share a wide rail and never shrink below 118px, so a narrow
+/* Items grow to share a wide rail and never shrink below 108px, so a narrow
    rail overflows and scrolls instead of squeezing them. */
 .timeline-track { display: flex; align-items: stretch; gap: .35rem; padding: 0 .25rem; }
-.timeline-item { position: relative; flex: 1 0 118px; min-width: 0; max-width: 200px; min-height: 4.6rem; padding: .7rem .75rem .55rem 1.1rem; border: 1px solid transparent; color: var(--muted); background: transparent; text-align: left; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: background .2s ease, color .2s ease; }
+.timeline-item { position: relative; display: flex; flex-direction: column; flex: 1 0 108px; min-width: 0; max-width: 200px; min-height: 4.6rem; padding: .7rem .75rem .55rem 1.1rem; border: 1px solid transparent; color: var(--muted); background: transparent; text-align: left; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: background .2s ease, color .2s ease; }
 .timeline-item:hover { color: var(--ink); background: rgba(25,27,25,.07); }
 .timeline-item.is-active { color: var(--paper); background: var(--ink); }
+/* The competitions stop is medal gold, the one colour in the frame. Active, it
+   inverts like the others and keeps the gold in its text. */
+.timeline-item.is-starred { color: var(--ink); background: var(--medal); }
+.timeline-item.is-starred:hover { background: #e6c566; }
+.timeline-item.is-starred.is-active { color: var(--medal); background: var(--ink); }
 .timeline-dot { position: absolute; top: .83rem; left: -.5rem; display: grid; width: 1rem; height: 1rem; place-items: center; border: 2px solid currentColor; border-radius: 50%; color: var(--muted); background: var(--paper); font-size: .78rem; line-height: 1; }
 .timeline-item.is-starred .timeline-dot { width: 1.25rem; height: 1.25rem; top: .7rem; left: -.63rem; color: var(--ink); }
 .timeline-item.is-active .timeline-dot { color: var(--ink); background: var(--paper); }
-.timeline-label { display: block; overflow: hidden; font-size: .74rem; font-weight: 700; line-height: 1.15; letter-spacing: -.004em; text-overflow: ellipsis; white-space: nowrap; }
+.timeline-label { display: block; overflow: hidden; font-size: .74rem; font-weight: 700; line-height: 1.15; letter-spacing: -.004em; }
 .timeline-date { display: block; margin-top: .3rem; font-size: .66rem; font-weight: 500; opacity: .78; }
-.timeline-featured { display: block; width: max-content; margin-top: .35rem; font-size: .64rem; font-weight: 700; font-style: italic; font-family: var(--font-text), 'Comic Sans MS', cursive; }
 
 /* Wide screens: rows slide up into the empty corner the row before leaves, so
    the pictures interlock. Ordinary rows stop short of the second picture's
@@ -224,5 +236,5 @@ h1, h2, .project-meta, .project-facts, .about-label, .star-mark, .eyebrow, .hero
 /* No room for three across: the second picture goes under the text. */
 @media (max-width: 1100px) { .story-row.has-aside.starts-with-photo { grid-template-columns: var(--pic) minmax(0, 1fr); row-gap: 1.25rem; }.has-aside > :first-child { grid-row: span 2; }.has-aside > :last-child { --outer: start; margin-top: 0; }.has-aside > :last-child img { max-height: 13rem; }.hero-head { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 860px) { .hero-portrait { max-width: 320px; height: clamp(260px, 38svh, 420px); } }
-@media (max-width: 720px) { .clip-cell .film-play { bottom: .6rem; padding: .6rem .85rem; font-size: .78rem; }.hero { min-height: 83svh; padding-block: 2rem; }.story-row { margin-block: 2.5rem; }.story-row.has-photo, .story-row.has-photo.starts-with-photo, .story-row.has-aside.starts-with-photo { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }.story .story-row:first-child { grid-template-columns: 9.5rem minmax(0, 1fr); gap: 1rem; }.story-row:first-child .story-text { padding-top: 0; }.story-photos { --outer: start; max-width: 24rem; }.is-pile .story-pile img { max-height: 17rem; }.has-aside > :first-child { grid-row: auto; }.intro { display: block; }.intro .muted { margin-top: .4rem; }.project { padding-block: 2rem; }.project-grid { grid-template-columns: 1fr; gap: 1.5rem; }.project-image-wrap:not(.is-gallery), .project-image-wrap:not(.is-gallery) .project-image { min-height: 270px; }.project-copy { max-width: 560px; }.project h2 { max-width: 18ch; }.timeline { padding-top: .7rem; }.timeline-item { flex-basis: 140px; min-height: 4.9rem; } }
+@media (max-width: 720px) { .clip-cell .film-play { bottom: .6rem; padding: .6rem .85rem; font-size: .78rem; }.hero { min-height: 83svh; padding-block: 2rem; }.story-row { margin-block: 2.5rem; }.story-row.has-photo, .story-row.has-photo.starts-with-photo, .story-row.has-aside.starts-with-photo { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }.story .story-row:first-child { grid-template-columns: 9.5rem minmax(0, 1fr); gap: 1rem; }.story-row:first-child .story-text { padding-top: 0; }.story-photos { --outer: start; max-width: 24rem; }.is-pile .story-pile img { max-height: 17rem; }.has-aside > :first-child { grid-row: auto; }.project { padding-block: 2rem; }.project-grid { grid-template-columns: 1fr; gap: 1.5rem; }.project-image-wrap:not(.is-gallery), .project-image-wrap:not(.is-gallery) .project-image { min-height: 270px; }.project-copy { max-width: 560px; }.project h2 { max-width: 18ch; }.timeline { padding-top: .7rem; }.timeline-item { flex-basis: 140px; min-height: 4.9rem; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; }.project-image { transition: none; }.gallery-track { scroll-behavior: auto; }.story-pile .is-leaving { animation: none; } }

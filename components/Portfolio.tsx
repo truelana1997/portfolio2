@@ -7,7 +7,7 @@ import ProjectAbout from '@/components/ProjectAbout';
 import ProjectMedia from '@/components/ProjectMedia';
 import SoundWords from '@/components/SoundWords';
 import { introduction } from '@/content/introduction';
-import { projects, youngLions } from '@/content/projects';
+import { projects, youngLions, type Project } from '@/content/projects';
 import { assetUrl } from '@/lib/basePath';
 
 const EMAIL = 'lanabachaliashvili@gmail.com';
@@ -25,12 +25,80 @@ const JUMP_DRIFT_PX = 80;
 // No scroll events for this long means the page has come to rest.
 const SETTLE_MS = 300;
 
-// The timeline rail's stops: every project, then the Young Lions box as one.
+// The timeline rail's stops: every brand, then the Young Lions box as one.
 const LIONS_ID = 'young-lions';
+// Neighbouring projects for one brand (the same `tab`) share a stop, which leads
+// to the first of them and stays active until the last has passed.
+const brands = projects.reduce<Project[][]>((groups, project) => {
+  const group = groups.at(-1);
+  if (group && project.tab && group[0].tab === project.tab) group.push(project);
+  else groups.push([project]);
+  return groups;
+}, []);
+// In-house work sits under its company's heading, which is where its stop leads.
+const isCompany = (group: Project[]) => group[0].context === 'In-house';
+const stopId = (group: Project[]) => (isCompany(group) ? `company-${group[0].id}` : group[0].id);
+// One project keeps its month; several, or a span of months, are cut to years.
+const railDate = (group: Project[]) => {
+  const years = group.flatMap(({ period }) => period.match(/\d{4}/g) ?? []).sort();
+  const [first, last] = [years[0], years[years.length - 1]];
+  if (first !== last) return `${first}–${last}`;
+  return group.length === 1 ? group[0].period.replace(' · estimated', '') : first;
+};
 const stops = [
-  ...projects.map(({ id, title, period, star }) => ({ id, title, date: period.replace(' · estimated', ''), star })),
-  { id: LIONS_ID, title: 'Cannes Young Lions', date: '2024', star: true },
+  ...brands.map((group) => ({
+    id: stopId(group),
+    title: group[0].tab ?? group[0].title,
+    date: railDate(group),
+    star: group.some(({ star }) => star),
+  })),
+  { id: LIONS_ID, title: 'Young Lions', date: '2024', star: true },
 ];
+
+/** One project. In-house work leaves its context, year and company to the
+    heading it sits under. */
+const renderProject = (project: Project) => (
+  <article
+    key={project.id}
+    id={`project-${project.id}`}
+    className={`project ${project.star ? 'is-starred' : ''}`}
+    tabIndex={-1}
+  >
+    {project.context !== 'In-house' && (
+      <div className="project-meta">
+        <p>{project.context}</p>
+      </div>
+    )}
+    <div className="project-grid">
+      <ProjectMedia project={project} />
+      <div className="project-copy">
+        <h2>{project.title}</h2>
+        {project.context !== 'In-house' && (
+          <dl className="project-facts">
+            <div><dt>Year</dt><dd>{project.period.replace(' · estimated', '')}</dd></div>
+            {project.agency && <div><dt>Agency</dt><dd>{project.agency}</dd></div>}
+            {project.client && <div><dt>Client</dt><dd>{project.client}{project.clientType && <span className="client-type">{project.clientType}</span>}</dd></div>}
+          </dl>
+        )}
+        {project.summary && (
+          <>
+            <h3 className="about-label">About</h3>
+            <ProjectAbout text={project.summary} />
+          </>
+        )}
+        {project.publications && (
+          <ul className="publications">
+            {project.publications.map((publication) => (
+              <li key={publication.href}>
+                <a href={assetUrl(publication.href)} target="_blank" rel="noopener noreferrer">{publication.label}</a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </div>
+  </article>
+);
 
 export default function Portfolio() {
   const [activeId, setActiveId] = useState(stops[0].id);
@@ -179,48 +247,23 @@ export default function Portfolio() {
 
       <section className="intro" aria-label="How to read this portfolio">
         <p>Newest work first, back to where it started.</p>
-        <p className="muted">Dates marked <sup>~</sup> are placeholders to be confirmed.</p>
       </section>
 
       <div className="projects">
-        {projects.map((project) => (
-          <article
-            key={project.id}
-            id={`project-${project.id}`}
-            className={`project ${project.star ? 'is-starred' : ''}`}
-            tabIndex={-1}
-          >
-            <div className="project-meta">
-              <p>{project.context}</p>
-            </div>
-            <div className="project-grid">
-              <ProjectMedia project={project} />
-              <div className="project-copy">
-                <h2>{project.title}</h2>
-                <dl className="project-facts">
-                  <div><dt>Year</dt><dd>{project.period.replace(' · estimated', '')}{project.periodIsEstimated && <sup>~</sup>}</dd></div>
-                  {project.agency && <div><dt>Agency</dt><dd>{project.agency}</dd></div>}
-                  {project.client && <div><dt>{project.context === 'In-house' ? 'Company' : 'Client'}</dt><dd>{project.client}{project.clientType && <span className="client-type">{project.clientType}</span>}</dd></div>}
-                </dl>
-                {project.summary && (
-                  <>
-                    <h3 className="about-label">About</h3>
-                    <ProjectAbout text={project.summary} />
-                  </>
-                )}
-                {project.publications && (
-                  <ul className="publications">
-                    {project.publications.map((publication) => (
-                      <li key={publication.href}>
-                        <a href={assetUrl(publication.href)} target="_blank" rel="noopener noreferrer">{publication.label}</a>
-                      </li>
-                    ))}
-                  </ul>
-                )}
+        {brands.map((group) =>
+          isCompany(group) ? (
+            // Projects made inside one company: its name once, then the projects.
+            <section key={group[0].id} id={`project-${stopId(group)}`} className="company" tabIndex={-1} aria-labelledby={stopId(group)}>
+              <div className="company-head">
+                <p className="eyebrow">{group[0].context} · {group[0].period}</p>
+                <h2 id={stopId(group)}>{group[0].client}{group[0].clientType && <span className="client-type">{group[0].clientType}</span>}</h2>
               </div>
-            </div>
-          </article>
-        ))}
+              {group.map(renderProject)}
+            </section>
+          ) : (
+            group.map(renderProject)
+          ),
+        )}
       </div>
 
       {/* Competitions, kept out of the run of projects: one box, oldest first. */}
@@ -270,7 +313,6 @@ export default function Portfolio() {
               <span className="timeline-dot" aria-hidden>{stop.star ? '✦' : ''}</span>
               <span className="timeline-label">{stop.title}</span>
               <span className="timeline-date">{stop.date}</span>
-              {stop.star && <span className="timeline-featured">Featured</span>}
             </button>
           ))}
         </div>

@@ -25,9 +25,12 @@ export type Award = {
 export type Project = {
   id: string;
   title: string;
+  /** Its name on the timeline rail: the brand, on up to two short lines; the
+      title if left out. Neighbouring projects with the same tab share one stop. */
+  tab?: string;
   context: ProjectContext;
   /** Shown as Agency and Client on the card; left out when not known. For
-      in-house work `client` is the company itself, and is called that. */
+      in-house work `client` is the company, named in the heading above its projects. */
   agency?: string;
   client?: string;
   /** What kind of brand the client is, in a word or two: a small label beside its name. */
@@ -73,6 +76,7 @@ export const projects: Project[] = [
   {
     id: 'shake',
     title: 'Collect Your Moments with Shake',
+    tab: 'Shake',
     context: 'Freelance',
     agency: 'Starcom Georgia',
     client: 'Shake.ge',
@@ -105,7 +109,8 @@ export const projects: Project[] = [
   },
   {
     id: 'un-women',
-    title: 'UN Women — Change Has a Female Voice',
+    title: 'Change Has a Female Voice',
+    tab: 'UN Women',
     context: 'Creative Agency',
     agency: 'Leavingstone',
     client: 'UN Women',
@@ -138,7 +143,7 @@ export const projects: Project[] = [
     videoOpens: true,
     summary:
       '“Change Has a Female Voice” was the most challenging project for me. Let’s start from the beginning. The agency received the brief about women in politics. The campaign aimed to empower women to fearlessly participate in politics by reminding them that leadership is part of their DNA. Even in the 12th century, Georgia had a powerful ruler, Tamar, along with many other influential female leaders whose stories are preserved in historical archives. Many of these narratives were suppressed during the Soviet period. Our idea was to resurface these stories and bring them back into the public conversation.\n\n' +
-      'While we were working on this project, protests erupted against the authoritarian government. Naturally, this became a moment to rethink the campaign. The context had become far more challenging. However, women were and continue to be playing a significant role in the movement. We decided to encourage them and highlight their strength and leadership.\n\n' +
+      'While we were working on this project, protests erupted against the authoritarian government. Naturally, this became a moment to rethink the campaign. The context had become far more challenging. However, women were playing, and still play, a significant role in the movement. We decided to encourage them and highlight their strength and leadership.\n\n' +
       'Deliverables:\n' +
       '– Strategy\n' +
       '– Creative Concept\n' +
@@ -148,18 +153,18 @@ export const projects: Project[] = [
       '– Event activations (Stand-ups)\n' +
       '– Media Plan\n\n' +
       'The work involved researching documents and archival materials, resulting in a brilliant creative solution from the art director: using the calligraphy of these female leaders as the primary typographic design, which was supported by the entire team and the client.',
-    contribution: 'Account Manager — helped shape and deliver a campaign that responded to a rapidly changing political context.',
-    outcome: 'Exhibited at the Design Museum London.'
+    contribution: 'Account Manager — helped shape and deliver a campaign that responded to a rapidly changing political context.'
   },
   {
     id: 'liberty',
-    title: 'Radio Free Europe / Radio Liberty',
+    title: 'Clear Facts in a Complex World',
+    tab: 'Radio Free Europe',
     context: 'Creative Agency',
     agency: 'Leavingstone',
     client: 'Radio Free Europe/Radio Liberty',
     clientType: 'Media',
-    period: '2025 · estimated',
-    periodIsEstimated: true,
+    period: '2024',
+    periodIsEstimated: false,
     duration: 'Campaign',
     star: false,
     photos: [
@@ -177,25 +182,26 @@ export const projects: Project[] = [
     video: 'https://www.youtube.com/watch?v=UCOYTSDSiAM',
     videoOpens: true,
     summary:
-      'Radio Free Europe/Radio Liberty is an American state-funded media organization broadcasting news and analyses in 24 countries. The goal of the campaign was to communicate that Radio Liberty provides unbiased, factual reporting without being too complicated. The challenge was to create a video minimal in design and impactful in narrative. However, the biggest challenge was the scale of the project, developing a campaign for 23 countries.\n\n' +
+      'Radio Free Europe/Radio Liberty is an American-funded media organisation that reported in 23 countries at the time. The goal of the campaign was to communicate that Radio Liberty provides unbiased, factual reporting without being too complicated. The challenge was to create a video minimal in design and impactful in narrative. However, the biggest challenge was the scale of the project, developing a campaign for 23 countries.\n\n' +
       '“Clear Facts in a Complex World”\n\n' +
       'Deliverables:\n' +
       '– Creative Concept\n' +
-      '– Main Video: A 30-60 second video.\n' +
-      '– Key Visual: A striking, minimalist visual that can stand alone in print and digital advertising.\n' +
-      '– Adapted Videos: The main video should be adapted for 23 countries and 26 languages.\n\n' +
+      '– Main video, 30–60 seconds\n' +
+      '– Key visual for print and digital\n' +
+      '– Versions for 23 countries and 26 languages\n\n' +
       'The highlight of the project was working with the camera-robot on the set.',
     contribution: 'Account Manager — supported a campaign designed for adaptation across 23 countries and 26 languages.',
     outcome: 'Delivered a master film, key visual, and international adaptations.'
   },
   {
     id: 'zedazeni-uefa',
-    title: 'Zedazeni × UEFA 2024 — Georgia’s official cheering beer',
+    title: 'Georgia’s Official Cheering Beer',
+    tab: 'Zedazeni',
     context: 'Creative Agency',
     agency: 'Leavingstone',
     client: 'Zedazeni',
     clientType: 'Beer',
-    period: 'June 2024',
+    period: '2024',
     periodIsEstimated: false,
     duration: 'Campaign',
     star: false,
@@ -215,18 +221,18 @@ export const projects: Project[] = [
     videoOpens: true,
     films: ['https://www.youtube.com/watch?v=WZywtRg5tAA'],
     summary:
-      'The brief: turn a beer brand into the nation’s official way of cheering during UEFA 2024, in the few weeks before kickoff.\n\n' +
-      'What I did: led the limited-edition packaging design from concept to shelf, then built the PR campaign around it so the launch felt like part of the football moment, not an ad bolted onto it.\n\n' +
-      'The deliverable: a limited-edition bottle design plus an integrated PR campaign, timed to land alongside Georgia’s UEFA 2024 run.',
+      'Georgia was about to play at UEFA Euro 2024, and Zedazeni wanted to become the nation’s official way of cheering. We had only a few weeks before kickoff.\n\n' +
+      'I led the limited-edition packaging from concept to shelf: a bottle that wears the Georgian flag, with its own football chant. Then I built the PR campaign around it, so the launch felt like part of the football moment, not an ad bolted onto it.',
     contribution: 'Directed the limited-edition packaging launch for Zedazeni as Georgia’s official UEFA 2024 cheering beer, paired with an integrated PR campaign that rode the national football moment.'
   },
   {
     id: 'gwp',
-    title: 'GWP — Every Drop is Precious',
+    title: 'Every Drop is Precious',
+    tab: 'GWP',
     context: 'Creative Agency',
     client: 'Georgian Water and Power',
-    clientType: 'Water utility',
-    period: 'May 2024',
+    clientType: 'Water supplier',
+    period: '2024',
     periodIsEstimated: false,
     duration: 'Campaign',
     star: false,
@@ -247,18 +253,20 @@ export const projects: Project[] = [
     filmPoster: '/images/gwp/film-poster.jpg',
     summary:
       'The goal: increase awareness about water consumption in Georgian society.\n\n' +
-      'The campaign follows drinking water on its way to the tap — from the mountain source, through collection and filtration, to quality control in the lab and distribution to homes — under the line “Getting drinking water takes a lot of work”.',
+      'The campaign follows drinking water on its way to the tap — from the mountain source, through collection and filtration, to quality control in the lab and distribution to homes — under the line “Getting drinking water takes a lot of work”.\n\n' +
+      'Watch the lab scene closely: I’m in it, as an extra.',
     contribution: 'Campaign to raise awareness of water consumption.'
   },
   {
     id: 'ravi',
-    title: 'RAVI Beer — Why Not?',
+    title: 'Why Not?',
+    tab: 'RAVI',
     context: 'Creative Agency',
     agency: 'Leavingstone',
     client: 'RAVI',
     clientType: 'Beer',
-    period: '2024 · estimated',
-    periodIsEstimated: true,
+    period: '2023',
+    periodIsEstimated: false,
     duration: 'Campaign',
     star: false,
     awards: [{ level: 'Shortlist', event: 'AD Black Sea' }],
@@ -272,20 +280,21 @@ export const projects: Project[] = [
     video: 'https://www.youtube.com/watch?v=l_1N8uWxzOU',
     videoOpens: true,
     summary:
-      'RAVI beer was created to speak directly to Gen Z in Georgia. The name itself translates to “Dunno”, a word you constantly hear from Gen Z. Paired with the slogan “Why Not?”, it became the perfect duo to express spontaneity, freedom, and self-expression. The Goal - to make Gen Z feel seen, heard, and supported through a beer brand that speaks their language.\n\n' +
-      'Instead of big names, we chose micro-influencers: niche voices within Gen Z communities who felt authentic and relatable due to their lifestyle. For instance, Sophya is a cat mom. She adopted more than ten cats. She is a genuinely good person. Even though it is hard for older people to understand why we prefer to have pets and raise them as kids. And with this phrase, “First, I’ll raise them” - “Why Not?”, we make a statement.\n\n' +
-      'The response exceeded expectations. At one point, it became almost impossible to find RAVI in stores. All this effort was culminated in a reward - shortlist at the AD Black Sea festival.',
+      'RAVI beer was created to speak directly to Gen Z in Georgia. The name itself translates to “Dunno”, a word you constantly hear from Gen Z. Paired with the slogan “Why Not?”, it became the perfect duo to express spontaneity, freedom, and self-expression. The goal was to make Gen Z feel seen, heard, and supported through a beer brand that speaks their language.\n\n' +
+      'Instead of big names, we chose micro-influencers: niche voices within Gen Z communities who felt authentic and relatable due to their lifestyle. Take Sophya, a cat mom who has adopted more than ten cats. Older people often don’t understand why we raise pets like children. So her line was “First, I’ll raise them”, and the answer was “Why Not?”\n\n' +
+      'The response exceeded expectations. At one point, it became almost impossible to find RAVI in stores. All this effort paid off with a place on the shortlist at the AD Black Sea festival.',
     contribution: 'Campaign work centred on relatable micro-influencers and authentic community voices.',
     outcome: 'Shortlisted at the AD Black Sea festival.'
   },
   {
     id: 'hi-app',
-    title: 'Hi App',
+    title: 'New App for Students',
+    tab: 'Hi App',
     context: 'Creative Agency',
     client: 'TBC Bank',
     clientType: 'Bank',
-    period: '2024 · estimated',
-    periodIsEstimated: true,
+    period: '2023',
+    periodIsEstimated: false,
     duration: 'Campaign',
     star: false,
     photos: [
@@ -309,15 +318,16 @@ export const projects: Project[] = [
     contribution: 'Contributed to a creative world spanning original music, illustration, video, and out-of-home assets.',
     outcome: 'Master video, four key visuals, and a social-media plan.'
   },
-  // extra.ge, in-house. Sruti came after the televisions (its year is a guess);
-  // the last one's year is read off the screenshots.
+  // extra.ge, in-house. All four carry Lana's years at the company, which show
+  // once, in the heading above them.
   {
     id: 'extra-ge-billboards',
-    title: 'Billboards — extra.ge',
+    title: 'OOH Campaign',
+    tab: 'extra.ge',
     context: 'In-house',
     client: 'extra.ge',
     clientType: 'Online marketplace',
-    period: 'September 2021 – January 2022',
+    period: '2020–2023', // the campaign itself: September 2021 – January 2022
     periodIsEstimated: false,
     duration: 'In-house marketing team',
     star: false,
@@ -338,7 +348,7 @@ export const projects: Project[] = [
     filmPoster: '/images/extra-ge/billboard-film-poster.jpg',
     summary: 
       'Today extra.ge is one of Georgia’s big online marketplaces. Back then it was a startup with a small marketing budget, so our in-house team made everything itself. The goal was awareness across the whole country, not only in the capital, with billboards odd enough that people would share them for us.\n\n' +
-      'Georgians have a running joke: “Happy New Year, before the lines get overloaded.” So we wished everyone a happy New Year five months early, with no explanation. People took photos, made memes and asked if everything was all right.\n\n' +
+      'Georgians have a running joke: “Happy New Year, before the lines get overloaded.” So we wished everyone a happy New Year four months early, with no explanation. People took photos, made memes and asked if everything was all right.\n\n' +
       'On New Year’s Eve, the CEO and the team went out and crossed the words “in advance” (წინასწარ) off the billboard themselves. That blew up as well.\n\n' +
       'Each place got its own message. In Zugdidi, where people speak Megrelian, the billboards spoke Megrelian too.\n\n' +
       'The billboards turned into user-generated content, and traffic was five times higher.',
@@ -346,11 +356,12 @@ export const projects: Project[] = [
   },
   {
     id: 'extra-ge-televisions',
-    title: 'Televisions — extra.ge',
+    title: 'TV TV TV TV',
+    tab: 'extra.ge',
     context: 'In-house',
     client: 'extra.ge',
     clientType: 'Online marketplace',
-    period: 'March 2022',
+    period: '2020–2023', // the campaign itself: March 2022
     periodIsEstimated: false,
     duration: 'In-house marketing team',
     star: false,
@@ -375,12 +386,13 @@ export const projects: Project[] = [
   },
   {
     id: 'extra-ge-sruti',
-    title: 'Sruti the vacuum — extra.ge',
+    title: 'Sruti – The Vacuum Cleaner',
+    tab: 'extra.ge',
     context: 'In-house',
     client: 'extra.ge',
     clientType: 'Online marketplace',
-    period: '2022 · estimated',
-    periodIsEstimated: true,
+    period: '2020–2023', // the campaign itself: May – June 2022
+    periodIsEstimated: false,
     duration: 'In-house marketing team',
     star: false,
     photos: [
@@ -407,12 +419,13 @@ export const projects: Project[] = [
   },
   {
     id: 'extra-ge-social',
-    title: 'Social & seasonal — extra.ge',
+    title: 'Building a Community',
+    tab: 'extra.ge',
     context: 'In-house',
     client: 'extra.ge',
     clientType: 'Online marketplace',
-    period: '2021–2022 · estimated',
-    periodIsEstimated: true,
+    period: '2020–2023',
+    periodIsEstimated: false,
     duration: 'In-house marketing team',
     star: false,
     photos: [
