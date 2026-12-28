@@ -102,6 +102,9 @@ const renderProject = (project: Project) => (
 
 export default function Portfolio() {
   const [activeId, setActiveId] = useState(stops[0].id);
+  // The rail stays off the screen until the introduction has been scrolled past.
+  const [railShown, setRailShown] = useState(false);
+  const heroRef = useRef<HTMLElement>(null);
   const timelineRef = useRef<HTMLElement>(null);
   // A click animates the page past every section on the way to its target. The
   // marker holds the clicked project for as long as the page keeps closing in on
@@ -144,6 +147,11 @@ export default function Portfolio() {
         const right = index < last ? items[index + 1].offsetLeft : left + items[index].offsetWidth;
         rail.scrollLeft = left + (right - left) * progress - rail.clientWidth / 2;
       }
+
+      // Shown once the end of the introduction passes the reading line, hidden
+      // when it comes back down, with the same deadband as the marker.
+      const heroEnd = heroRef.current?.getBoundingClientRect().bottom ?? 0;
+      setRailShown((shown) => heroEnd <= readingLine + (shown ? HYSTERESIS_PX : 0));
 
       if (jumpRef.current !== null) return;
 
@@ -213,7 +221,7 @@ export default function Portfolio() {
 
   return (
     <main>
-      <header className="hero" id="top">
+      <header className="hero" id="top" ref={heroRef}>
         <div className="hero-head">
           <div className="hero-text">
             <h1>Lana<br />Bachaliashvili</h1>
@@ -299,7 +307,7 @@ export default function Portfolio() {
         </div>
       </section>
 
-      <nav className="timeline" aria-label="Project timeline" ref={timelineRef}>
+      <nav className={`timeline ${railShown ? 'is-shown' : ''}`} aria-label="Project timeline" ref={timelineRef}>
         <div className="timeline-track">
           {stops.map((stop) => (
             <button

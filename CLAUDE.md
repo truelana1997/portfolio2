@@ -8,7 +8,7 @@ Everything lives on a single route, `/`, rendered by one client component. A vis
 2. **Intro** — one line on how to read the page.
 3. **Projects** — the body of the site. One section per project: its context, a cover image or a sideways gallery of photos (with a badge if starred), a button to the campaign film if there is one, then title, year, agency, client, an About text, and any publication links. Projects run straight on from one another, separated by a hairline.
 4. **Cannes Young Lions** — a short note in Lana's own words about her teammate Nino (first person; don't rewrite it), then the two competition entries, side by side in one dark box.
-5. **Timeline rail** — fixed over the bottom of all of the above, running the full project list horizontally.
+5. **Timeline rail** — fixed over the bottom of the screen from the end of the introduction onwards (hidden on the hero, and again when scrolling back up to it), running the full project list horizontally.
 
 A deliberate rebuild — the previous site (`../portfolio1`, a fork of Bettina Sosa's portfolio) is a content source only. **Do not port code, components, or styling from it.**
 
