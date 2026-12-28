@@ -61,7 +61,7 @@ h1, h2, .project-meta, .project-facts, .about-label, .star-mark, .eyebrow, .hero
 .story-pile .is-cutout { max-height: 16rem; border: 0; }
 /* A pile of prints, loosely centred so the ones beneath show around the top
    one. `isolation` keeps the layering inside the pile. */
-.is-pile .story-pile { position: relative; justify-items: center; isolation: isolate; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.is-pile .story-pile { position: relative; justify-items: center; isolation: isolate; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .is-pile .story-pile img { box-shadow: 0 .15rem .9rem rgba(0,0,0,.45); translate: var(--drag) 0; transition: translate .25s ease, rotate .25s ease, scale .25s ease; }
 .is-pile .is-held .is-top { transition: none; }
 .story-pile .is-leaving { animation: to-bottom .6s ease-in-out; }
@@ -70,21 +70,10 @@ h1, h2, .project-meta, .project-facts, .about-label, .star-mark, .eyebrow, .hero
   50% { z-index: var(--above); translate: calc(var(--direction) * 62%) 0; rotate: calc(var(--tilt) + var(--direction) * 7deg); }
   50.1% { z-index: var(--layer); }
 }
-/* The pile has no arrow: with a mouse the top photo lifts and a label takes the
-   pointer's place; on touch screens a line under it says so until it is used. */
-.drag-label { display: none; }
-.story-swipe { display: none; }
-@media (hover: hover) and (pointer: fine) {
-  .is-pile .story-pile { cursor: none; }
-  .is-pile .story-pile:hover .is-top { scale: 1.03; rotate: calc(var(--tilt) * .3); }
-  .drag-label { position: absolute; top: 0; left: 0; z-index: calc(var(--above, 9) + 1); display: grid; width: 4.25rem; height: 4.25rem; place-items: center; border-radius: 50%; color: var(--deep); background: var(--paper); font-family: var(--font-display), 'Helvetica Neue', Arial, sans-serif; font-variation-settings: 'wdth' 116; font-size: .82rem; font-weight: 600; line-height: 1; pointer-events: none; opacity: 0; translate: calc(var(--x, 0px) - 50%) calc(var(--y, 0px) - 50%); transition: opacity .2s ease, scale .2s ease; }
-  .story-pile:hover .drag-label { opacity: 1; }
-  .is-held .drag-label { scale: .8; }
-}
-@media (hover: none) and (pointer: coarse) {
-  .is-pile .story-swipe { display: block; margin: 1.1rem 0 0; color: #a9b1a9; font-size: 1rem; text-align: center; transition: opacity .3s ease; }
-  .is-pile .story-swipe.is-used { opacity: 0; }
-}
+/* No arrow and no label on the pile: the top photo lifts under the mouse, and
+   a quiet count underneath says there are more. */
+@media (hover: hover) and (pointer: fine) { .is-pile .story-pile:hover .is-top { scale: 1.03; rotate: calc(var(--tilt) * .3); } }
+.story .story-count { max-width: none; margin-top: 1.1rem; color: #8b958c; font-family: var(--font-display), 'Helvetica Neue', Arial, sans-serif; font-variation-settings: 'wdth' 116; font-size: .78rem; font-weight: 600; font-variant-numeric: tabular-nums; text-align: center; }
 .story-pile:has(+ .story-next:focus-visible) { outline: 2px solid var(--paper); outline-offset: .75rem; }
 /* Words that play a sound: underlined, with a note so it comes as no surprise,
    and inverted for as long as they play. */
